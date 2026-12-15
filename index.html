@@ -12,42 +12,198 @@
     :root {
       --parchment: #f7f2e7;
       --parchment-dark: #ede3cf;
+      --surface: #ffffff;
+      --surface-soft: #fdfbf7;
       --ink: #1e1915;
+      --ink-muted: #53473c;
+      --border-gold: rgba(166, 124, 55, 0.35);
       --gold: #a67c37;
       --gold-light: #c89d54;
       --burgundy: #6b2420;
     }
+
+    html.dark {
+      --parchment: #12100e;
+      --parchment-dark: #1c1815;
+      --surface: #1b1714;
+      --surface-soft: #241f1b;
+      --ink: #f5eee1;
+      --ink-muted: #c9baa1;
+      --border-gold: rgba(200, 157, 84, 0.32);
+      --gold: #c89d54;
+      --gold-light: #e3be7d;
+      --burgundy: #8f322c;
+    }
+
     body {
       background-color: var(--parchment);
       color: var(--ink);
       font-family: 'Tajawal', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
+
     .font-calligraphy {
       font-family: 'Amiri', serif;
     }
-    .heritage-border {
-      border-color: rgba(166, 124, 55, 0.35);
+
+    .theme-surface {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-gold);
     }
+
+    .theme-soft {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border-gold);
+    }
+
+    .theme-parchment-chip {
+      background-color: var(--parchment);
+      color: var(--ink);
+      border-color: var(--border-gold);
+    }
+
+    .theme-muted {
+      color: var(--ink-muted);
+    }
+
+    .heritage-border {
+      border-color: var(--border-gold);
+    }
+
     .gold-btn {
       background: linear-gradient(135deg, #b88a3e, #8c6424);
       color: #fffdf8;
       transition: transform 0.15s ease, filter 0.15s ease;
     }
+
     .gold-btn:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.07);
       transform: translateY(-1px);
+    }
+
+    /* حركات شاشة الترحيب: المحبرة ثم ارتفاع الريشة ثم اسم الصفحة والرسالة */
+    @keyframes inkwellPop {
+      0% { opacity: 0; transform: scale(0.82) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes featherLift {
+      0% { opacity: 0; transform: translate(6px, 14px) rotate(12deg); }
+      45% { opacity: 1; }
+      100% { opacity: 1; transform: translate(0, -6px) rotate(-6deg); }
+    }
+
+    @keyframes titleReveal {
+      0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.04em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0; }
+    }
+
+    @keyframes subtitleReveal {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-inkwell {
+      animation: inkwellPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-feather {
+      opacity: 0;
+      transform-origin: 50% 80%;
+      animation: featherLift 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+
+    .animate-brand-title {
+      opacity: 0;
+      animation: titleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+    }
+
+    .animate-welcome-msg {
+      opacity: 0;
+      animation: subtitleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- شاشة الترحيب المتحركة -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#17120e] via-[#221b15] to-[#14100d] text-[#f7f2e7] px-5 transition-opacity duration-500">
+    <button
+      type="button"
+      onclick="dismissSplash()"
+      class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-[#e8d5b0] border border-[#c89d54]/40 transition"
+    >
+      تخطي ←
+    </button>
+
+    <div class="max-w-lg w-full text-center flex flex-col items-center">
+      <!-- شعار محبرة وريشة ترفع من المحبرة -->
+      <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#2c2219]/90 border-2 border-[#c89d54]/60 shadow-2xl flex items-center justify-center mb-5 relative overflow-hidden">
+        <svg viewBox="0 0 180 180" class="w-32 h-32 sm:w-36 sm:h-36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار محبرة وريشة ترفع من المحبرة">
+          <!-- توهج خلفي خفيف -->
+          <circle cx="90" cy="96" r="56" fill="#a67c37" fill-opacity="0.12" />
+
+          <!-- الريشة التي ترتفع من المحبرة -->
+          <g class="animate-feather">
+            <path d="M92 104 C104 72, 124 42, 146 22 C142 46, 128 74, 104 98 Z" fill="#f7f2e7" stroke="#c89d54" stroke-width="2" />
+            <path d="M90 107 L142 26" stroke="#8c6424" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M106 84 L120 82 M114 70 L129 67 M122 56 L136 53" stroke="#d6c5a3" stroke-width="1.3" stroke-linecap="round" />
+            <!-- سن الريشة السفلي داخل فوهة المحبرة -->
+            <path d="M87 109 L94 103 L91 114 Z" fill="#c89d54" />
+          </g>
+
+          <!-- المحبرة -->
+          <g class="animate-inkwell">
+            <!-- عنق وفوهة المحبرة -->
+            <rect x="69" y="96" width="42" height="12" rx="4" fill="#3a2d22" stroke="#c89d54" stroke-width="2" />
+            <!-- جسم المحبرة الزجاجي/التراثي -->
+            <path d="M54 114 C54 109, 60 108, 66 108 L114 108 C120 108, 126 109, 126 114 L132 142 C133 148, 128 153, 122 153 L58 153 C52 153, 47 148, 48 142 Z" fill="#291f17" stroke="#c89d54" stroke-width="2.2" />
+            <!-- مستوى الحبر داخل المحبرة -->
+            <path d="M53 128 H127 L130 142 C131 146, 127 150, 122 150 H58 C53 150, 49 146, 50 142 Z" fill="#120e0b" />
+            <!-- لمعة زجاجية على المحبرة -->
+            <path d="M62 117 L59 143" stroke="#e3be7d" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- اسم الصفحة -->
+      <h2 class="animate-brand-title text-4xl sm:text-5xl font-calligraphy font-bold text-[#f7f2e7] mb-2">
+        قلم ومحبرة
+      </h2>
+
+      <!-- الرسالة الترحيبية -->
+      <div class="animate-welcome-msg space-y-2">
+        <p class="text-base sm:text-lg text-[#e3be7d] font-bold">
+          أهلاً بك في عالم الخط العربي وأدواته الأصيلة
+        </p>
+        <p class="text-xs sm:text-sm text-[#d6c5a3] max-w-md mx-auto leading-relaxed">
+          بإشراف الخطاط يوسف هاوي الخط العربي — اختر أدواتك، تصفح موسوعة الخطوط، وأرسل طلبك مباشرة عبر واتساب.
+        </p>
+        <button
+          type="button"
+          onclick="dismissSplash()"
+          class="mt-4 px-6 py-2.5 rounded-xl text-sm font-bold gold-btn shadow-lg"
+        >
+          دخول المتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- الشريط العلوي -->
   <header class="bg-[#1e1915] text-[#f7f2e7] border-b-2 border-[#a67c37] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-[#a67c37]/20 border border-[#c89d54] flex items-center justify-center text-2xl font-calligraphy text-[#c89d54]">
+        <button
+          type="button"
+          onclick="openSplash()"
+          title="إعادة عرض شاشة الترحيب"
+          class="w-11 h-11 rounded-full bg-[#a67c37]/20 hover:bg-[#a67c37]/35 border border-[#c89d54] flex items-center justify-center text-2xl font-calligraphy text-[#c89d54] transition"
+        >
           ق
-        </div>
+        </button>
         <div>
           <h1 class="text-xl sm:text-2xl font-calligraphy font-bold text-[#f7f2e7] leading-tight">
             قلم ومحبرة لأدوات الخط العربي
@@ -56,13 +212,29 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-2 sm:gap-3">
+      <nav class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
         <button onclick="switchTab('store')" id="nav-store" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white">
           المتجر والأدوات
         </button>
         <button onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40">
           ركن الخطاط والموسوعة
         </button>
+
+        <!-- زر وضعية الليل والنهار مثل الهاتف -->
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="تبديل وضعية الليل والنهار"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#2c241e] hover:bg-[#3a3028] text-[#f7f2e7] border border-[#c89d54]/50 flex items-center gap-2 transition"
+        >
+          <span id="theme-icon" class="text-base leading-none">🌙</span>
+          <span id="theme-label">ليلي</span>
+          <span class="w-9 h-5 rounded-full bg-[#14100d] border border-[#c89d54]/40 p-0.5 flex items-center transition">
+            <span id="theme-knob" class="w-4 h-4 rounded-full bg-[#c89d54] transition-transform duration-200 translate-x-0"></span>
+          </span>
+        </button>
+
         <button onclick="toggleCart(true)" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#6b2420] hover:bg-[#7d2a25] text-white flex items-center gap-2 border border-[#c89d54]/40">
           <span>السلة</span>
           <span id="cart-count" class="bg-[#c89d54] text-[#1e1915] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
@@ -92,13 +264,13 @@
     <!-- قسم المتجر -->
     <div id="tab-store">
       <!-- شريط البحث والفلترة -->
-      <div class="bg-white/85 border heritage-border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="theme-surface border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div class="flex flex-wrap gap-2" id="category-buttons">
           <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white">الكل</button>
-          <button onclick="setCategory('أقلام')" data-cat="أقلام" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أقلام القصب والمعدن</button>
-          <button onclick="setCategory('أحبار ومحابر')" data-cat="أحبار ومحابر" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أحبار ومحابر</button>
-          <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">ورق وكراسات</button>
-          <button onclick="setCategory('أطقم وأدوات')" data-cat="أطقم وأدوات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أطقم وأدوات البري</button>
+          <button onclick="setCategory('أقلام')" data-cat="أقلام" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أقلام القصب والمعدن</button>
+          <button onclick="setCategory('أحبار ومحابر')" data-cat="أحبار ومحابر" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أحبار ومحابر</button>
+          <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">ورق وكراسات</button>
+          <button onclick="setCategory('أطقم وأدوات')" data-cat="أطقم وأدوات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أطقم وأدوات البري</button>
         </div>
 
         <input
@@ -106,7 +278,7 @@
           id="search-input"
           oninput="renderProducts()"
           placeholder="ابحث عن قلم قصب، حبر، ورق مقهر..."
-          class="w-full md:w-72 px-4 py-2 rounded-xl border heritage-border bg-white text-sm focus:outline-none focus:border-[#a67c37]"
+          class="w-full md:w-72 px-4 py-2 rounded-xl border theme-soft text-sm focus:outline-none focus:border-[#a67c37]"
         />
       </div>
 
@@ -117,53 +289,53 @@
     <!-- قسم ركن الخطاط والموسوعة -->
     <div id="tab-guide" class="hidden space-y-8">
       <!-- دليل الأدوات للمبتدئين -->
-      <div class="bg-white/90 border heritage-border rounded-2xl p-6 shadow-sm">
-        <h3 class="text-2xl font-calligraphy font-bold text-[#1e1915] mb-2">دليل الأدوات للمبتدئين</h3>
-        <p class="text-sm text-[#5a4e42] mb-5">خطوات عملية لاختيار الأداة المناسبة لبدايتك في الخط العربي دون تعقيد أو إسراف.</p>
+      <div class="theme-surface border rounded-2xl p-6 shadow-sm">
+        <h3 class="text-2xl font-calligraphy font-bold mb-2">دليل الأدوات للمبتدئين</h3>
+        <p class="text-sm theme-muted mb-5">خطوات عملية لاختيار الأداة المناسبة لبدايتك في الخط العربي دون تعقيد أو إسراف.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-bold text-[#6b2420] mb-1.5">1. اختيار القلم</h4>
-            <p class="text-sm text-[#3d342b] leading-relaxed">ابدأ بقلم قصب متوسط العرض (حوالي 2 إلى 3 ملم) لخط الرقعة أو النسخ، وتأكد من استواء سنّ القلم واعتدال شقّه ليكون جريان الحبر سلساً.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-bold text-[#c89d54] mb-1.5">1. اختيار القلم</h4>
+            <p class="text-sm leading-relaxed">ابدأ بقلم قصب متوسط العرض (حوالي 2 إلى 3 ملم) لخط الرقعة أو النسخ، وتأكد من استواء سنّ القلم واعتدال شقّه ليكون جريان الحبر سلساً.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-bold text-[#6b2420] mb-1.5">2. الحبر والمحبرة</h4>
-            <p class="text-sm text-[#3d342b] leading-relaxed">استخدم حبرا متوازناً لا هو شديد السيولة فيسيح على الورق ولا هو غليظ يعيق حركة القلم، وضع داخل المحبرة ليفة أو قطناً طبيعياً لضبط الكمية.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-bold text-[#c89d54] mb-1.5">2. الحبر والمحبرة</h4>
+            <p class="text-sm leading-relaxed">استخدم حبرا متوازناً لا هو شديد السيولة فيسيح على الورق ولا هو غليظ يعيق حركة القلم، وضع داخل المحبرة ليفة أو قطناً طبيعياً لضبط الكمية.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-bold text-[#6b2420] mb-1.5">3. الورق ووضعية الجلوس</h4>
-            <p class="text-sm text-[#3d342b] leading-relaxed">اختر ورقاً صقيلاً أو مقهراً مناسباً لنوع القلم والحبر، واجلس بوضعية مريحة تمنح معصمك حرية الحركة والانضباط الهندسي.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-bold text-[#c89d54] mb-1.5">3. الورق ووضعية الجلوس</h4>
+            <p class="text-sm leading-relaxed">اختر ورقاً صقيلاً أو مقهراً مناسباً لنوع القلم والحبر، واجلس بوضعية مريحة تمنح معصمك حرية الحركة والانضباط الهندسي.</p>
           </div>
         </div>
       </div>
 
       <!-- موسوعة الخطوط العربية -->
-      <div class="bg-white/90 border heritage-border rounded-2xl p-6 shadow-sm">
-        <h3 class="text-2xl font-calligraphy font-bold text-[#1e1915] mb-2">موسوعة الخطوط العربية</h3>
-        <p class="text-sm text-[#5a4e42] mb-5">لمحة موجزة عن أبرز الخطوط العربية وروح كل خط.</p>
+      <div class="theme-surface border rounded-2xl p-6 shadow-sm">
+        <h3 class="text-2xl font-calligraphy font-bold mb-2">موسوعة الخطوط العربية</h3>
+        <p class="text-sm theme-muted mb-5">لمحة موجزة عن أبرز الخطوط العربية وروح كل خط.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط الثلث</h4>
-            <p class="text-sm text-[#493e33] mt-1">سلطان الخطوط العربية؛ يتميز بالمرونة وتنوع الزوايا والليونة في الحروف، ويتطلب صبراً ومشقاً مستمراً.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">خط الثلث</h4>
+            <p class="text-sm theme-muted mt-1">سلطان الخطوط العربية؛ يتميز بالمرونة وتنوع الزوايا والليونة في الحروف، ويتطلب صبراً ومشقاً مستمراً.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط النسخ</h4>
-            <p class="text-sm text-[#493e33] mt-1">واضح، متوازن، وسهل القراءة؛ اشتُهر في نسخ الكتب والمصاحف لما يجمع بين الجمال والوضوح.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">خط النسخ</h4>
+            <p class="text-sm theme-muted mt-1">واضح، متوازن، وسهل القراءة؛ اشتُهر في نسخ الكتب والمصاحف لما يجمع بين الجمال والوضوح.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط الرقعة</h4>
-            <p class="text-sm text-[#493e33] mt-1">عملي وسريع في الكتابة اليومية؛ يميل إلى البساطة والاختصار وقصر الحركات والمدود.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">خط الرقعة</h4>
+            <p class="text-sm theme-muted mt-1">عملي وسريع في الكتابة اليومية؛ يميل إلى البساطة والاختصار وقصر الحركات والمدود.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط المغربي المبسوط</h4>
-            <p class="text-sm text-[#493e33] mt-1">عريق في المدرسة المغاربية؛ يمتاز بتقوساته الواسعة ونقطه المميزة وروحه التراثية الأصيلة.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">الخط المغربي المبسوط</h4>
+            <p class="text-sm theme-muted mt-1">عريق في المدرسة المغاربية؛ يمتاز بتقوساته الواسعة ونقطه المميزة وروحه التراثية الأصيلة.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط الفارسي (النستعليق)</h4>
-            <p class="text-sm text-[#493e33] mt-1">انسيابي رشيق يميل نزولاً من اليمين إلى اليسار، يمنح العناوين والأبيات الشعرية خفة وانسيابية لافتة.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">الخط الفارسي (النستعليق)</h4>
+            <p class="text-sm theme-muted mt-1">انسيابي رشيق يميل نزولاً من اليمين إلى اليسار، يمنح العناوين والأبيات الشعرية خفة وانسيابية لافتة.</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
-            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط الديواني</h4>
-            <p class="text-sm text-[#493e33] mt-1">زخرفي متشابك الحروف؛ استُخدم في المراسلات والوثائق الرسمية ويمنح التكوين طابعاً احتفالياً أنيقاً.</p>
+          <div class="p-4 rounded-xl theme-parchment-chip border">
+            <h4 class="font-calligraphy text-xl font-bold">الخط الديواني</h4>
+            <p class="text-sm theme-muted mt-1">زخرفي متشابك الحروف؛ استُخدم في المراسلات والوثائق الرسمية ويمنح التكوين طابعاً احتفالياً أنيقاً.</p>
           </div>
         </div>
       </div>
@@ -181,8 +353,8 @@
   </main>
 
   <!-- سلة التسوق وإتمام الطلب عبر واتساب -->
-  <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-40 hidden justify-end">
-    <div class="w-full max-w-md bg-[#f7f2e7] text-[#1e1915] h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#a67c37]">
+  <div id="cart-drawer" class="fixed inset-0 bg-black/65 z-40 hidden justify-end">
+    <div class="w-full max-w-md theme-parchment-chip h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#a67c37]">
       <div class="p-4 bg-[#1e1915] text-[#f7f2e7] flex items-center justify-between">
         <h3 class="text-lg font-bold">سلة الطلبات</h3>
         <button onclick="toggleCart(false)" class="text-[#e3be7d] hover:text-white text-xl font-bold px-2">✕</button>
@@ -190,25 +362,25 @@
 
       <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 bg-white border-t heritage-border space-y-3">
-        <div class="flex items-center justify-between text-base font-extrabold text-[#1e1915] pb-1 border-b heritage-border">
+      <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 theme-surface border-t space-y-3">
+        <div class="flex items-center justify-between text-base font-extrabold pb-1 border-b heritage-border">
           <span>مجموع المنتجات:</span>
           <span id="cart-total">0 د.ج</span>
         </div>
 
         <div>
           <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
-          <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+          <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
-            <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+            <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">الولاية (69 ولاية) *</label>
-            <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]">
+            <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border theme-soft text-sm">
               <option value="">اختر الولاية...</option>
             </select>
           </div>
@@ -216,12 +388,12 @@
 
         <div>
           <label class="block text-xs font-bold mb-1">البلدية / العنوان أو مكتب التوصيل *</label>
-          <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+          <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
         </div>
 
         <div>
           <label class="block text-xs font-bold mb-1">ملاحظات إضافية (اختياري)</label>
-          <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+          <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
         </div>
 
         <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm gold-btn shadow">
@@ -239,6 +411,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "213794767153";
+    const THEME_STORAGE_KEY = "qalam_mihhbarra_theme";
 
     const WILAYAS_69 = [
       "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
@@ -258,6 +431,56 @@
       "69 - الأبيض سيدي الشيخ"
     ];
 
+    function makeProductImage(title, subtitle, accentColor, kind) {
+      let illustration = "";
+      if (kind === "pens") {
+        illustration = `
+          <line x1="55" y1="120" x2="185" y2="42" stroke="#c89d54" stroke-width="11" stroke-linecap="round" />
+          <line x1="172" y1="50" x2="193" y2="37" stroke="#2a1f16" stroke-width="11" stroke-linecap="round" />
+          <line x1="75" y1="134" x2="215" y2="62" stroke="#9d6f2b" stroke-width="9" stroke-linecap="round" />
+          <line x1="204" y1="68" x2="224" y2="57" stroke="#2a1f16" stroke-width="9" stroke-linecap="round" />
+        `;
+      } else if (kind === "ink") {
+        illustration = `
+          <rect x="115" y="42" width="30" height="12" rx="3" fill="#c89d54" />
+          <path d="M98 58 C98 54, 102 54, 106 54 H154 C158 54, 162 54, 162 58 L168 118 C169 125, 164 130, 157 130 H103 C96 130, 91 125, 92 118 Z" fill="${accentColor}" stroke="#c89d54" stroke-width="2.5" />
+          <rect x="101" y="84" width="58" height="36" rx="6" fill="#14100d" fill-opacity="0.35" />
+          <line x1="108" y1="66" x2="105" y2="116" stroke="#fffdf8" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+        `;
+      } else if (kind === "paper") {
+        illustration = `
+          <rect x="78" y="42" width="104" height="74" rx="6" fill="#fffdf8" stroke="#c89d54" stroke-width="2.5" />
+          <rect x="86" y="34" width="104" height="74" rx="6" fill="#f5ecd8" stroke="#a67c37" stroke-width="2" />
+          <path d="M104 72 C122 58, 146 84, 168 62" stroke="#6b2420" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <line x1="104" y1="86" x2="158" y2="86" stroke="#c89d54" stroke-width="1.5" stroke-dasharray="4 3" />
+        `;
+      } else {
+        illustration = `
+          <rect x="64" y="38" width="132" height="86" rx="12" fill="#231c16" stroke="#c89d54" stroke-width="2.5" />
+          <circle cx="104" cy="81" r="20" fill="${accentColor}" fill-opacity="0.28" stroke="#c89d54" stroke-width="2" />
+          <line x1="136" y1="102" x2="178" y2="54" stroke="#e3be7d" stroke-width="8" stroke-linecap="round" />
+          <circle cx="104" cy="81" r="7" fill="#c89d54" />
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" class="w-full h-44 object-cover">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#282019" />
+              <stop offset="100%" stop-color="#17120e" />
+            </linearGradient>
+          </defs>
+          <rect width="260" height="155" fill="url(#bgGrad)" />
+          <circle cx="130" cy="76" r="52" fill="${accentColor}" fill-opacity="0.14" />
+          ${illustration}
+          <rect x="0" y="124" width="260" height="31" fill="#120e0b" fill-opacity="0.72" />
+          <text x="130" y="143" text-anchor="middle" fill="#f3e5c8" font-family="Tajawal, sans-serif" font-size="12" font-weight="700">${subtitle}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
+    }
+
     const PRODUCTS = [
       {
         id: 1,
@@ -265,6 +488,7 @@
         category: "أقلام",
         price: 1200,
         badge: "أقلام",
+        image: makeProductImage("قصب مقطوط", "قصب مختار • 2 و 3 و 4 ملم", "#c89d54", "pens"),
         description: "قصب صلب منتقى ومقطوط يدوياً بمقاسات 2 ملم، 3 ملم، و4 ملم جاهز للكتابة والمشق."
       },
       {
@@ -273,6 +497,7 @@
         category: "أقلام",
         price: 850,
         badge: "أقلام",
+        image: makeProductImage("قلم جاوي", "قصب جاوي أصيل للمشق الدقيق", "#b88a3e", "pens"),
         description: "قلم جاوي أصيل يتميز بمتانة السن ودقة الحواف للخطوط الدقيقة والنسخ والرقعة."
       },
       {
@@ -281,6 +506,7 @@
         category: "أحبار ومحابر",
         price: 950,
         badge: "أحبار ومحابر",
+        image: makeProductImage("حبر سناجي", "حبر أسود داكن • 50 مل", "#6b2420", "ink"),
         description: "حبر عربي أصيل بسواد فاحم ولمعة خفيفة، مناسب للمشق واللوحات على الورق المقهر."
       },
       {
@@ -289,6 +515,7 @@
         category: "أحبار ومحابر",
         price: 900,
         badge: "أحبار ومحابر",
+        image: makeProductImage("حبر بني", "حبر بني دافئ للمشق • 50 مل", "#8c5828", "ink"),
         description: "انسيابية متوازنة تساعد المبتدئين والخطاطين على متابعة تفاصيل الحرف واتجاه القطّ."
       },
       {
@@ -297,6 +524,7 @@
         category: "ورق وكراسات",
         price: 1100,
         badge: "ورق وكراسات",
+        image: makeProductImage("ورق صقيل", "ورق تدريب ومشق • 25 ورقة", "#c89d54", "paper"),
         description: "ملمس ناعم يقلل من تشرب الحبر ويحافظ على حدة الحروف أثناء التمرين اليومي."
       },
       {
@@ -305,12 +533,60 @@
         category: "أطقم وأدوات",
         price: 2400,
         badge: "أطقم وأدوات",
+        image: makeProductImage("طقم البداية", "قلم + حبر + ورق للمبتدئ", "#a67c37", "kit"),
         description: "يضم قلم قصب مقطوطاً، محبرة بحبر أسود، وورقاً للتدريب ليبدأ الهاوي خطواته الأولى بثقة."
       }
     ];
 
     let selectedCategory = "الكل";
     let cart = [];
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      const knob = document.getElementById("theme-knob");
+
+      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+      if (label) label.textContent = isDark ? "نهاري" : "ليلي";
+      if (knob) {
+        knob.classList.toggle("translate-x-4", isDark);
+        knob.classList.toggle("translate-x-0", !isDark);
+      }
+    }
+
+    function toggleTheme() {
+      const currentlyDark = document.documentElement.classList.contains("dark");
+      applyTheme(currentlyDark ? "light" : "dark");
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      }
+    }
+
+    function dismissSplash() {
+      const splash = document.getElementById("splash-screen");
+      if (!splash) return;
+      splash.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        splash.classList.add("hidden");
+      }, 450);
+    }
+
+    function openSplash() {
+      const splash = document.getElementById("splash-screen");
+      if (!splash) return;
+      splash.classList.remove("hidden", "opacity-0", "pointer-events-none");
+    }
 
     function populateWilayas() {
       const select = document.getElementById("customer-wilaya");
@@ -347,7 +623,7 @@
         if (btn.dataset.cat === cat) {
           btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white";
         } else {
-          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]";
+          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90";
         }
       });
       renderProducts();
@@ -372,25 +648,30 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white/80 rounded-2xl border heritage-border text-sm text-[#5a4e42]">لا توجد منتجات مطابقة للبحث أو التصنيف المحدد.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 theme-surface rounded-2xl border text-sm theme-muted">لا توجد منتجات مطابقة للبحث أو التصنيف المحدد.</div>`;
         return;
       }
 
       grid.innerHTML = filtered
         .map(
           (p) => `
-          <article class="bg-white rounded-2xl border heritage-border p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+          <article class="theme-surface rounded-2xl border overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md transition">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f7f2e7] text-[#6b2420] border heritage-border">${p.badge}</span>
-                <span class="text-base font-extrabold text-[#1e1915]">${formatDZD(p.price)}</span>
+              <img src="${p.image}" alt="${p.name}" class="w-full h-44 object-cover border-b heritage-border" />
+              <div class="p-5 pb-0">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold theme-parchment-chip text-[#c89d54] border">${p.badge}</span>
+                  <span class="text-base font-extrabold">${formatDZD(p.price)}</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 leading-snug">${p.name}</h3>
+                <p class="text-sm theme-muted leading-relaxed mb-5">${p.description}</p>
               </div>
-              <h3 class="text-lg font-bold text-[#1e1915] mb-2 leading-snug">${p.name}</h3>
-              <p class="text-sm text-[#53473c] leading-relaxed mb-5">${p.description}</p>
             </div>
-            <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-xl text-sm font-bold gold-btn">
-              + أضف للسلة
-            </button>
+            <div class="p-5 pt-0">
+              <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-xl text-sm font-bold gold-btn">
+                + أضف للسلة
+              </button>
+            </div>
           </article>
         `
         )
@@ -433,22 +714,23 @@
       totalEl.textContent = formatDZD(totalPrice);
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="text-center py-12 text-sm text-[#6b5d4f]">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
+        itemsEl.innerHTML = `<div class="text-center py-12 text-sm theme-muted">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
         return;
       }
 
       itemsEl.innerHTML = cart
         .map(
           (item) => `
-          <div class="bg-white rounded-xl border heritage-border p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-[#1e1915] truncate">${item.name}</p>
-              <p class="text-xs text-[#6b2420] font-bold mt-0.5">${formatDZD(item.price * item.qty)}</p>
+          <div class="theme-surface rounded-xl border p-3 flex items-center justify-between gap-2">
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border heritage-border shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold truncate">${item.name}</p>
+              <p class="text-xs text-[#c89d54] font-bold mt-0.5">${formatDZD(item.price * item.qty)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-[#f7f2e7] border heritage-border font-bold text-sm">-</button>
+              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg theme-parchment-chip border font-bold text-sm">-</button>
               <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
-              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-[#f7f2e7] border heritage-border font-bold text-sm">+</button>
+              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg theme-parchment-chip border font-bold text-sm">+</button>
             </div>
           </div>
         `
@@ -506,6 +788,7 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
+    initTheme();
     populateWilayas();
     renderProducts();
     updateCartUI();
