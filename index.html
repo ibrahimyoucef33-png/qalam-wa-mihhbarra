@@ -264,13 +264,10 @@
     <!-- قسم المتجر -->
     <div id="tab-store">
       <!-- شريط البحث والفلترة -->
-      <div class="theme-surface border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="theme-surface border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between" style="display:none">
         <div class="flex flex-wrap gap-2" id="category-buttons">
           <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white">الكل</button>
-          <button onclick="setCategory('أقلام')" data-cat="أقلام" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أقلام القصب والمعدن</button>
-          <button onclick="setCategory('أحبار ومحابر')" data-cat="أحبار ومحابر" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أحبار ومحابر</button>
           <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">ورق وكراسات</button>
-          <button onclick="setCategory('أطقم وأدوات')" data-cat="أطقم وأدوات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">أطقم وأدوات البري</button>
         </div>
 
         <input
@@ -482,60 +479,6 @@
     }
 
     const PRODUCTS = [
-      {
-        id: 1,
-        name: "طقم أقلام قصب مقطوطة بعناية (3 مقاسات)",
-        category: "أقلام",
-        price: 1200,
-        badge: "أقلام",
-        image: makeProductImage("قصب مقطوط", "قصب مختار • 2 و 3 و 4 ملم", "#c89d54", "pens"),
-        description: "قصب صلب منتقى ومقطوط يدوياً بمقاسات 2 ملم، 3 ملم، و4 ملم جاهز للكتابة والمشق."
-      },
-      {
-        id: 2,
-        name: "قلم قصب جاوي (هندام) صلب",
-        category: "أقلام",
-        price: 850,
-        badge: "أقلام",
-        image: makeProductImage("قلم جاوي", "قصب جاوي أصيل للمشق الدقيق", "#b88a3e", "pens"),
-        description: "قلم جاوي أصيل يتميز بمتانة السن ودقة الحواف للخطوط الدقيقة والنسخ والرقعة."
-      },
-      {
-        id: 3,
-        name: "حبر سناجي تقليدي أسود داكن (50 مل)",
-        category: "أحبار ومحابر",
-        price: 950,
-        badge: "أحبار ومحابر",
-        image: makeProductImage("حبر سناجي", "حبر أسود داكن • 50 مل", "#6b2420", "ink"),
-        description: "حبر عربي أصيل بسواد فاحم ولمعة خفيفة، مناسب للمشق واللوحات على الورق المقهر."
-      },
-      {
-        id: 4,
-        name: "حبر بني دافئ للمشق والتمارين (50 مل)",
-        category: "أحبار ومحابر",
-        price: 900,
-        badge: "أحبار ومحابر",
-        image: makeProductImage("حبر بني", "حبر بني دافئ للمشق • 50 مل", "#8c5828", "ink"),
-        description: "انسيابية متوازنة تساعد المبتدئين والخطاطين على متابعة تفاصيل الحرف واتجاه القطّ."
-      },
-      {
-        id: 5,
-        name: "رزمة ورق صقيل مخصص للتدريب والمشق (25 ورقة)",
-        category: "ورق وكراسات",
-        price: 1100,
-        badge: "ورق وكراسات",
-        image: makeProductImage("ورق صقيل", "ورق تدريب ومشق • 25 ورقة", "#c89d54", "paper"),
-        description: "ملمس ناعم يقلل من تشرب الحبر ويحافظ على حدة الحروف أثناء التمرين اليومي."
-      },
-      {
-        id: 6,
-        name: "طقم البداية للخطاط المبتدئ",
-        category: "أطقم وأدوات",
-        price: 2400,
-        badge: "أطقم وأدوات",
-        image: makeProductImage("طقم البداية", "قلم + حبر + ورق للمبتدئ", "#a67c37", "kit"),
-        description: "يضم قلم قصب مقطوطاً، محبرة بحبر أسود، وورقاً للتدريب ليبدأ الهاوي خطواته الأولى بثقة."
-      },
       ...[
         "إطار أزرق ملكي ذهبي", "زخرفة زرقاء فضية", "زخرفة زرقاء ذهبية", "أركان ذهبية بسيطة", "زخرفة حمراء",
         "زخرفة ذهبية وزرقاء بخط فيروزي", "زخرفة خضراء", "قباب زرقاء ملكية", "زخرفة زرقاء بخط فيروزي", "دانتيل ذهبي بني"
@@ -551,6 +494,7 @@
     ];
 
     let selectedCategory = "الكل";
+    let slide = 0;
     let cart = [];
 
     function applyTheme(mode) {
@@ -646,48 +590,44 @@
     }
 
     function renderProducts() {
-      const query = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const total = PRODUCTS.length;
+      slide = (slide + total) % total;
+      const p = PRODUCTS[slide];
       const grid = document.getElementById("products-grid");
-
-      const filtered = PRODUCTS.filter((p) => {
-        const matchesCat = selectedCategory === "الكل" || p.category === selectedCategory;
-        const matchesQuery =
-          !query ||
-          p.name.toLowerCase().includes(query) ||
-          p.description.toLowerCase().includes(query) ||
-          p.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 theme-surface rounded-2xl border text-sm theme-muted">لا توجد منتجات مطابقة للبحث أو التصنيف المحدد.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map(
-          (p) => `
-          <article class="theme-surface rounded-2xl border overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md transition">
-            <div>
-              <img src="${p.image}" alt="${p.name}" class="w-full h-44 object-cover border-b heritage-border" />
-              <div class="p-5 pb-0">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold theme-parchment-chip text-[#c89d54] border">${p.badge}</span>
-                  <span class="text-base font-extrabold">${formatDZD(p.price)}</span>
-                </div>
-                <h3 class="text-lg font-bold mb-2 leading-snug">${p.name}</h3>
-                <p class="text-sm theme-muted leading-relaxed mb-5">${p.description}</p>
-              </div>
+      grid.innerHTML = `
+        <article class="theme-surface border overflow-hidden col-span-full w-full max-w-2xl mx-auto">
+          <img id="slide-img" src="${p.image}" alt="${p.name}" class="w-full object-cover" style="aspect-ratio:2/1" />
+          <div class="p-5 text-center">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <button type="button" onclick="goSlide(slide - 1)" aria-label="اللون السابق" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">›</button>
+              <span class="text-sm theme-muted">اللون ${slide + 1} من ${total}</span>
+              <button type="button" onclick="goSlide(slide + 1)" aria-label="اللون التالي" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">‹</button>
             </div>
-            <div class="p-5 pt-0">
-              <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-xl text-sm font-bold gold-btn">
-                + أضف للسلة
-              </button>
+            <h3 class="text-lg font-bold mb-1">${p.name}</h3>
+            <p class="text-xl font-extrabold mb-4">${formatDZD(p.price)}</p>
+            <div class="flex flex-wrap justify-center gap-2 mb-4">
+              ${PRODUCTS.map((x, i) => `
+                <button type="button" onclick="goSlide(${i})" aria-label="${x.name}" class="border-2 rounded overflow-hidden" style="width:56px;height:36px;border-color:${i === slide ? "var(--gold)" : "transparent"}">
+                  <span style="display:block;width:100%;height:100%;background:url('${x.image}') 65% 25% / 220%"></span>
+                </button>`).join("")}
             </div>
-          </article>
-        `
-        )
-        .join("");
+            <button type="button" onclick="addToCart(${p.id})" class="w-full py-3 text-sm font-bold gold-btn">+ أضف هذا اللون للسلة</button>
+          </div>
+        </article>`;
+
+      // التقليب بالسحب بالإصبع
+      const img = document.getElementById("slide-img");
+      let startX = 0;
+      img.ontouchstart = (e) => { startX = e.touches[0].clientX; };
+      img.ontouchend = (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goSlide(slide + (dx > 0 ? 1 : -1));
+      };
+    }
+
+    function goSlide(i) {
+      slide = i;
+      renderProducts();
     }
 
     function addToCart(productId) {
