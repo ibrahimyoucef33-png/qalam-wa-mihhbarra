@@ -794,4 +794,149 @@
     updateCartUI();
   </script>
 </body>
+  <!-- ===== الإضافة الفاخرة: الصق هذا الملف كاملاً قبل </body> مباشرة ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  h1.font-calligraphy, h2.font-calligraphy, h3.font-calligraphy { font-family: 'Aref Ruqaa', 'Amiri', serif !important; }
+
+  /* الواجهة: حبر عميق وإطار مذهّب */
+  header + section {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #4a2a1d 0%, #1b1410 55%, #0f0b09 100%) !important;
+  }
+  header + section > div { position: relative; padding-top: 5rem; padding-bottom: 5rem; }
+  header + section::before {
+    content: ""; position: absolute; inset: 14px; pointer-events: none;
+    border: 1px solid rgba(227,190,125,.55);
+    outline: 1px solid rgba(227,190,125,.22); outline-offset: 5px;
+  }
+  header + section h2 { font-size: clamp(2rem, 5.5vw, 3.8rem) !important; line-height: 1.6 !important; color: #f0d9a8 !important; }
+  .lux-cta { margin-top: 1.75rem; padding: .8rem 2.5rem; border-radius: 999px; font-weight: 800; }
+
+  /* بطاقات المنتجات: إطار مزدوج */
+  #products-grid article {
+    position: relative; border-radius: 6px; padding: 8px;
+    border: 1px solid var(--gold);
+    transition: box-shadow .25s ease;
+  }
+  #products-grid article::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--border-gold); pointer-events: none; }
+  #products-grid article:hover { box-shadow: 0 16px 36px rgba(80,52,18,.28); }
+  #products-grid article img { cursor: pointer; }
+  #products-grid article button { position: relative; z-index: 1; border-radius: 999px; }
+
+  button:focus-visible, img:focus-visible { outline: 2px solid #e3be7d; outline-offset: 2px; }
+
+  #lux-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1e1915; color: #f3e5c8; border: 1px solid #c89d54; border-radius: 999px;
+    padding: .7rem 1.4rem; font-weight: 700; font-size: .9rem; z-index: 60;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease; white-space: nowrap;
+  }
+  #lux-toast.show { opacity: 1; }
+
+  #lux-wa {
+    position: fixed; bottom: 84px; left: 18px; z-index: 35;
+    background: #1e5c43; color: #fff; border: 1px solid #c89d54; border-radius: 999px;
+    padding: .75rem 1.2rem; font-weight: 800; font-size: .9rem; box-shadow: 0 8px 22px rgba(0,0,0,.35);
+  }
+
+  #lux-dialog {
+    width: min(92vw, 440px); padding: 0; border-radius: 8px;
+    background: var(--surface); color: var(--ink); border: 2px solid var(--gold);
+  }
+  #lux-dialog::backdrop { background: rgba(10,7,5,.75); }
+  #lux-dialog img { width: 100%; }
+  #lux-dialog .body { padding: 1.25rem; line-height: 1.9; }
+  #lux-dialog h3 { font-size: 1.35rem; font-weight: 700; }
+  #lux-dialog button { width: 100%; padding: .7rem; margin-top: .6rem; border-radius: 999px; font-weight: 700; }
+</style>
+
+<dialog id="lux-dialog" aria-labelledby="lux-name">
+  <img id="lux-img" alt="" />
+  <div class="body">
+    <h3 id="lux-name"></h3>
+    <p id="lux-desc" class="theme-muted"></p>
+    <p id="lux-price" style="font-weight:800"></p>
+    <button type="button" id="lux-add" class="gold-btn">أضف للسلة</button>
+    <button type="button" onclick="this.closest('dialog').close()">إغلاق</button>
+  </div>
+</dialog>
+<div id="lux-toast" role="status"></div>
+<a id="lux-wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
+
+<script>
+(() => {
+  const CART_KEY = "qalam_cart";
+  const $ = (id) => document.getElementById(id);
+
+  $("lux-wa").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، لدي استفسار عن أدوات الخط العربي.")}`;
+
+  // زر في الواجهة ينقل الزبون إلى المنتجات
+  const cta = document.createElement("button");
+  cta.type = "button";
+  cta.className = "lux-cta gold-btn";
+  cta.textContent = "تسوّق الأدوات";
+  cta.onclick = () => { switchTab("store"); $("tab-store").scrollIntoView({ behavior: "smooth" }); };
+  document.querySelector("header + section > div").appendChild(cta);
+
+  // إشعار أنيق بدل فتح السلة عند كل إضافة
+  let timer;
+  window.addToCart = (id) => {
+    const product = PRODUCTS.find((p) => p.id === id);
+    if (!product) return;
+    const existing = cart.find((i) => i.id === id);
+    if (existing) existing.qty += 1;
+    else cart.push({ ...product, qty: 1 });
+    updateCartUI();
+    $("lux-toast").textContent = "أُضيف المنتج إلى سلتك";
+    $("lux-toast").classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => $("lux-toast").classList.remove("show"), 1800);
+  };
+
+  // حفظ السلة حتى لا تضيع عند تحديث الصفحة
+  try {
+    JSON.parse(localStorage.getItem(CART_KEY) || "[]").forEach(({ id, qty }) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (product && qty > 0) cart.push({ ...product, qty });
+    });
+  } catch (e) {}
+  const baseUpdate = updateCartUI;
+  window.updateCartUI = () => {
+    baseUpdate();
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, qty }) => ({ id, qty })))); } catch (e) {}
+  };
+
+  // نافذة تفاصيل المنتج عند الضغط على صورته
+  function openDetails(p) {
+    $("lux-img").src = p.image;
+    $("lux-img").alt = p.name;
+    $("lux-name").textContent = p.name;
+    $("lux-desc").textContent = p.description;
+    $("lux-price").textContent = formatDZD(p.price);
+    $("lux-add").onclick = () => { $("lux-dialog").close(); addToCart(p.id); };
+    $("lux-dialog").showModal();
+  }
+  const baseRender = renderProducts;
+  window.renderProducts = () => {
+    baseRender();
+    document.querySelectorAll("#products-grid article img").forEach((img) => {
+      const p = PRODUCTS.find((x) => x.name === img.alt);
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.onclick = () => openDetails(p);
+      img.onkeydown = (e) => { if (e.key === "Enter") openDetails(p); };
+    });
+  };
+
+  // شاشة الترحيب تظهر مرة واحدة في كل زيارة
+  try {
+    if (sessionStorage.getItem("qalam_seen")) $("splash-screen").classList.add("hidden", "opacity-0", "pointer-events-none");
+    sessionStorage.setItem("qalam_seen", "1");
+  } catch (e) {}
+
+  renderProducts();
+  updateCartUI();
+})();
+</script>
 </html>
