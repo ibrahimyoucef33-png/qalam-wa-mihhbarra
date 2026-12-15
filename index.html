@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>قلم ومحبرة لأدوات الخط العربي | بإشراف يوسف هاوي الخط العربي</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --parchment: #f7f2e7;
@@ -18,77 +18,70 @@
       --burgundy: #6b2420;
     }
     body {
-      font-family: 'Tajawal', sans-serif;
       background-color: var(--parchment);
       color: var(--ink);
-      background-image: radial-gradient(rgba(166, 124, 55, 0.08) 1px, transparent 0);
-      background-size: 24px 24px;
+      font-family: 'Tajawal', sans-serif;
     }
-    .font-amiri {
+    .font-calligraphy {
       font-family: 'Amiri', serif;
     }
-    .gold-border {
+    .heritage-border {
       border-color: rgba(166, 124, 55, 0.35);
     }
-    .card-shadow {
-      box-shadow: 0 8px 25px -5px rgba(30, 25, 21, 0.08), 0 4px 10px -6px rgba(166, 124, 55, 0.12);
+    .gold-btn {
+      background: linear-gradient(135deg, #b88a3e, #8c6424);
+      color: #fffdf8;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .tab-active {
-      background-color: var(--ink);
-      color: #f7f2e7;
-      border-color: var(--gold);
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- الشريط العلوي -->
-  <header class="bg-[#1e1915] text-[#f7f2e7] border-b-2 border-[#a67c37] sticky top-0 z-40 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-[#1e1915] text-[#f7f2e7] border-b-2 border-[#a67c37] sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-[#a67c37]/20 border border-[#a67c37] flex items-center justify-center text-2xl">
-          ✒️
+        <div class="w-11 h-11 rounded-full bg-[#a67c37]/20 border border-[#c89d54] flex items-center justify-center text-2xl font-calligraphy text-[#c89d54]">
+          ق
         </div>
         <div>
-          <h1 class="font-amiri text-2xl md:text-3xl font-bold text-[#e6c485] tracking-wide">
+          <h1 class="text-xl sm:text-2xl font-calligraphy font-bold text-[#f7f2e7] leading-tight">
             قلم ومحبرة لأدوات الخط العربي
           </h1>
-          <p class="text-xs md:text-sm text-[#d6c9b4]">
-            بإشراف: <span class="text-[#e6c485] font-bold">يوسف هاوي الخط العربي</span>
-          </p>
+          <p class="text-xs text-[#d6c5a3]">بإشراف: يوسف هاوي الخط العربي</p>
         </div>
       </div>
 
-      <!-- أزرار التنقل -->
-      <nav class="flex flex-wrap items-center gap-2">
-        <button onclick="switchSection('store')" id="nav-store" class="tab-active px-4 py-2 rounded-lg text-sm font-bold border border-transparent transition cursor-pointer">
-          🛍️ المتجر والأدوات
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchTab('store')" id="nav-store" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white">
+          المتجر والأدوات
         </button>
-        <button onclick="switchSection('encyclopedia')" id="nav-encyclopedia" class="px-4 py-2 rounded-lg text-sm font-bold border border-[#a67c37]/40 text-[#f7f2e7] hover:bg-[#a67c37]/20 transition cursor-pointer">
-          📜 ركن الخطاط والموسوعة
+        <button onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40">
+          ركن الخطاط والموسوعة
         </button>
-        <button onclick="toggleAdminModal()" class="px-3 py-2 rounded-lg text-sm font-medium border border-[#a67c37]/40 text-[#e6c485] hover:bg-[#a67c37]/20 transition cursor-pointer">
-          ⚙️ الإدارة
-        </button>
-        <button onclick="toggleCart()" class="relative bg-[#a67c37] hover:bg-[#8e6729] text-[#1e1915] font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2 transition cursor-pointer shadow">
-          <span>🛒 السلة</span>
-          <span id="cart-count" class="bg-[#1e1915] text-[#e6c485] text-xs px-2 py-0.5 rounded-full">0</span>
+        <button onclick="toggleCart(true)" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#6b2420] hover:bg-[#7d2a25] text-white flex items-center gap-2 border border-[#c89d54]/40">
+          <span>السلة</span>
+          <span id="cart-count" class="bg-[#c89d54] text-[#1e1915] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- بانر ترحيبي -->
-  <section class="bg-gradient-to-l from-[#2b221b] via-[#1e1915] to-[#2b221b] text-[#f7f2e7] py-10 px-4 border-b border-[#a67c37]/40">
-    <div class="max-w-5xl mx-auto text-center space-y-3">
-      <span class="inline-block px-3 py-1 rounded-full text-xs bg-[#a67c37]/20 border border-[#a67c37]/50 text-[#e6c485]">
-        أصالة الحرف وجودة الأداة • توصيل لجميع الولايات 🇩🇿
+  <!-- مقدمة المتجر -->
+  <section class="bg-[#241e19] text-[#f7f2e7] border-b border-[#a67c37]/40">
+    <div class="max-w-7xl mx-auto px-4 py-9 text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#a67c37]/20 text-[#e3be7d] border border-[#a67c37]/50 mb-3">
+        أصالة الحرف وجودة الأداة • توصيل لجميع الولايات الـ 69
       </span>
-      <h2 class="font-amiri text-3xl md:text-5xl font-bold text-[#f7f2e7] leading-relaxed">
+      <h2 class="text-2xl sm:text-4xl font-calligraphy font-bold text-[#f7f2e7] mb-3">
         حيث يلتقي شغف الحرف العربي بأجود الأقلام والمحابر
       </h2>
-      <p class="text-[#d6c9b4] max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-        نوفر للخطاطين والهواة أقلام القصب المنتقاة، الأحبار التقليدية، الورق المقهر، وأطقم المشق، مع شروحات ووصايا من واقع التجربة والممارسة.
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#dfd2b8] leading-relaxed">
+        نوفر للخطاطين والهواة أقلام القصب المنتقاة، الأحبار التقليدية، الورق المقهر، وأطقم المشق، مع شروحات ووصايا من واقع التجربة والممارسة، وإرسال مباشر للطلبات عبر واتساب.
       </p>
     </div>
   </section>
@@ -96,539 +89,425 @@
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
 
-    <!-- ==================== قسم المتجر ==================== -->
-    <div id="section-store" class="space-y-8">
-      <!-- البحث والتصفية -->
-      <div class="bg-white/80 backdrop-blur p-4 rounded-2xl border gold-border card-shadow flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div class="w-full md:w-1/3 relative">
-          <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحث عن قلم قصب، حبر، ورق مقهر..."
-            class="w-full pr-10 pl-4 py-2.5 rounded-xl border gold-border bg-[#fcf9f2] focus:outline-none focus:border-[#a67c37] text-sm" />
-          <span class="absolute right-3 top-2.5 text-gray-400">🔍</span>
+    <!-- قسم المتجر -->
+    <div id="tab-store">
+      <!-- شريط البحث والفلترة -->
+      <div class="bg-white/85 border heritage-border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="flex flex-wrap gap-2" id="category-buttons">
+          <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white">الكل</button>
+          <button onclick="setCategory('أقلام')" data-cat="أقلام" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أقلام القصب والمعدن</button>
+          <button onclick="setCategory('أحبار ومحابر')" data-cat="أحبار ومحابر" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أحبار ومحابر</button>
+          <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">ورق وكراسات</button>
+          <button onclick="setCategory('أطقم وأدوات')" data-cat="أطقم وأدوات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]">أطقم وأدوات البري</button>
         </div>
 
-        <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
-          <button onclick="setCategory('الكل')" class="cat-btn bg-[#1e1915] text-[#f7f2e7] px-3.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer">الكل</button>
-          <button onclick="setCategory('أقلام')" class="cat-btn bg-[#ede3cf] text-[#1e1915] hover:bg-[#e2d4b7] px-3.5 py-1.5 rounded-xl text-sm font-medium cursor-pointer">أقلام القصب والمعدن</button>
-          <button onclick="setCategory('أحبار ومحابر')" class="cat-btn bg-[#ede3cf] text-[#1e1915] hover:bg-[#e2d4b7] px-3.5 py-1.5 rounded-xl text-sm font-medium cursor-pointer">أحبار ومحابر</button>
-          <button onclick="setCategory('ورق وكراسات')" class="cat-btn bg-[#ede3cf] text-[#1e1915] hover:bg-[#e2d4b7] px-3.5 py-1.5 rounded-xl text-sm font-medium cursor-pointer">ورق وكراسات</button>
-          <button onclick="setCategory('أطقم وأدوات')" class="cat-btn bg-[#ede3cf] text-[#1e1915] hover:bg-[#e2d4b7] px-3.5 py-1.5 rounded-xl text-sm font-medium cursor-pointer">أطقم وأدوات البري</button>
-        </div>
+        <input
+          type="text"
+          id="search-input"
+          oninput="renderProducts()"
+          placeholder="ابحث عن قلم قصب، حبر، ورق مقهر..."
+          class="w-full md:w-72 px-4 py-2 rounded-xl border heritage-border bg-white text-sm focus:outline-none focus:border-[#a67c37]"
+        />
       </div>
 
       <!-- شبكة المنتجات -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- يتم توليد المنتجات هنا -->
-      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
 
-    <!-- ==================== قسم ركن الخطاط والموسوعة ==================== -->
-    <div id="section-encyclopedia" class="hidden space-y-12">
-      
-      <!-- 1. موسوعة الخطوط العربية -->
-      <section class="space-y-5">
-        <div class="border-r-4 border-[#a67c37] pr-4">
-          <h2 class="font-amiri text-3xl font-bold text-[#1e1915]">موسوعة الخطوط العربية</h2>
-          <p class="text-sm text-[#5c5042]">تعرّف على أبرز الخطوط العربية وخصائصها ومقاس القلم المناسب لكل خط</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="scripts-grid">
-          <!-- يتم تعبئتها برمجياً -->
-        </div>
-      </section>
-
-      <!-- 2. دليل الأدوات للمبتدئين -->
-      <section class="bg-white/90 rounded-2xl p-6 md:p-8 border gold-border card-shadow space-y-6">
-        <div class="border-r-4 border-[#6b2420] pr-4">
-          <h2 class="font-amiri text-3xl font-bold text-[#1e1915]">دليل الأدوات للمبتدئين</h2>
-          <p class="text-sm text-[#5c5042]">كيف تختار عدتك الأولى وتعتني بها؟</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-[#fcf9f2] p-5 rounded-xl border gold-border space-y-2">
-            <div class="text-2xl">🎋</div>
-            <h3 class="font-amiri text-xl font-bold text-[#6b2420]">قلم القصب والجاوي</h3>
-            <p class="text-sm leading-relaxed text-[#3d342b]">
-              قلم القصب الفارسي والمصري يمنح مرونة عالية في الضغط والتحكم بسُمك الحرف، بينما يتميز القصب الجاوي (الهندام) بصلابة عالية تحافظ على حدة القط لفترة طويلة في المقاسات الصغيرة.
-            </p>
+    <!-- قسم ركن الخطاط والموسوعة -->
+    <div id="tab-guide" class="hidden space-y-8">
+      <!-- دليل الأدوات للمبتدئين -->
+      <div class="bg-white/90 border heritage-border rounded-2xl p-6 shadow-sm">
+        <h3 class="text-2xl font-calligraphy font-bold text-[#1e1915] mb-2">دليل الأدوات للمبتدئين</h3>
+        <p class="text-sm text-[#5a4e42] mb-5">خطوات عملية لاختيار الأداة المناسبة لبدايتك في الخط العربي دون تعقيد أو إسراف.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-bold text-[#6b2420] mb-1.5">1. اختيار القلم</h4>
+            <p class="text-sm text-[#3d342b] leading-relaxed">ابدأ بقلم قصب متوسط العرض (حوالي 2 إلى 3 ملم) لخط الرقعة أو النسخ، وتأكد من استواء سنّ القلم واعتدال شقّه ليكون جريان الحبر سلساً.</p>
           </div>
-
-          <div class="bg-[#fcf9f2] p-5 rounded-xl border gold-border space-y-2">
-            <div class="text-2xl">🖋️</div>
-            <h3 class="font-amiri text-xl font-bold text-[#6b2420]">الحبر والليقة</h3>
-            <p class="text-sm leading-relaxed text-[#3d342b]">
-              الحبر السناجي التقليدي يمتاز بسواده العميق وإمكانية مسحه وتصحيحه على الورق المقهر، وتُوضع خيوط الحرير (الليقة) داخل المحبرة لتنظيم كمية الحبر ومنع تلطخ القلم.
-            </p>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-bold text-[#6b2420] mb-1.5">2. الحبر والمحبرة</h4>
+            <p class="text-sm text-[#3d342b] leading-relaxed">استخدم حبرا متوازناً لا هو شديد السيولة فيسيح على الورق ولا هو غليظ يعيق حركة القلم، وضع داخل المحبرة ليفة أو قطناً طبيعياً لضبط الكمية.</p>
           </div>
-
-          <div class="bg-[#fcf9f2] p-5 rounded-xl border gold-border space-y-2">
-            <div class="text-2xl">📜</div>
-            <h3 class="font-amiri text-xl font-bold text-[#6b2420]">الورق المقهر والكوشيه</h3>
-            <p class="text-sm leading-relaxed text-[#3d342b]">
-              الورق العادي يمتص الحبر ويسبب تشعب الحواف؛ لذا يُستخدم الورق المصقول (الكوشيه) للتمرين اليومي، والورق المقهر المعالج بالنشا وبياض البيض للوحات الفنية النهائية.
-            </p>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-bold text-[#6b2420] mb-1.5">3. الورق ووضعية الجلوس</h4>
+            <p class="text-sm text-[#3d342b] leading-relaxed">اختر ورقاً صقيلاً أو مقهراً مناسباً لنوع القلم والحبر، واجلس بوضعية مريحة تمنح معصمك حرية الحركة والانضباط الهندسي.</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- 3. وصايا يوسف هاوي الخط العربي -->
-      <section class="bg-[#1e1915] text-[#f7f2e7] rounded-2xl p-6 md:p-8 border-2 border-[#a67c37] shadow-xl space-y-6">
-        <div class="flex items-center gap-3">
-          <span class="text-3xl">✒️</span>
-          <div>
-            <h2 class="font-amiri text-2xl md:text-3xl font-bold text-[#e6c485]">من تجارب يوسف هاوي الخط العربي</h2>
-            <p class="text-xs md:text-sm text-[#d6c9b4]">وصايا عملية لكل هاوٍ ومبتدئ في طريق الحرف</p>
+      <!-- موسوعة الخطوط العربية -->
+      <div class="bg-white/90 border heritage-border rounded-2xl p-6 shadow-sm">
+        <h3 class="text-2xl font-calligraphy font-bold text-[#1e1915] mb-2">موسوعة الخطوط العربية</h3>
+        <p class="text-sm text-[#5a4e42] mb-5">لمحة موجزة عن أبرز الخطوط العربية وروح كل خط.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط الثلث</h4>
+            <p class="text-sm text-[#493e33] mt-1">سلطان الخطوط العربية؛ يتميز بالمرونة وتنوع الزوايا والليونة في الحروف، ويتطلب صبراً ومشقاً مستمراً.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط النسخ</h4>
+            <p class="text-sm text-[#493e33] mt-1">واضح، متوازن، وسهل القراءة؛ اشتُهر في نسخ الكتب والمصاحف لما يجمع بين الجمال والوضوح.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">خط الرقعة</h4>
+            <p class="text-sm text-[#493e33] mt-1">عملي وسريع في الكتابة اليومية؛ يميل إلى البساطة والاختصار وقصر الحركات والمدود.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط المغربي المبسوط</h4>
+            <p class="text-sm text-[#493e33] mt-1">عريق في المدرسة المغاربية؛ يمتاز بتقوساته الواسعة ونقطه المميزة وروحه التراثية الأصيلة.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط الفارسي (النستعليق)</h4>
+            <p class="text-sm text-[#493e33] mt-1">انسيابي رشيق يميل نزولاً من اليمين إلى اليسار، يمنح العناوين والأبيات الشعرية خفة وانسيابية لافتة.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f2e7] border heritage-border">
+            <h4 class="font-calligraphy text-xl font-bold text-[#1e1915]">الخط الديواني</h4>
+            <p class="text-sm text-[#493e33] mt-1">زخرفي متشابك الحروف؛ استُخدم في المراسلات والوثائق الرسمية ويمنح التكوين طابعاً احتفالياً أنيقاً.</p>
           </div>
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-white/5 p-4 rounded-xl border border-[#a67c37]/30">
-            <h4 class="font-bold text-[#e6c485] mb-1">1. ابدأ بالرقعة أو النسخ</h4>
-            <p class="text-[#d6c9b4] leading-relaxed">لا تتعجل الدخول إلى الثلث الجلي قبل إتقان ميزان النقاط واستقامة الألفات في خط الرقعة أو النسخ بقلم مقاس 2 إلى 3 ملم.</p>
-          </div>
-          <div class="bg-white/5 p-4 rounded-xl border border-[#a67c37]/30">
-            <h4 class="font-bold text-[#e6c485] mb-1">2. زاوية القط سرّ جمال الحرف</h4>
-            <p class="text-[#d6c9b4] leading-relaxed">حافظ على زاوية قط القلم (غالباً بين 35° و45° حسب الخط) ولا تُدر القلم بأصابعك أثناء الكتابة، بل اجعل الحركة من الساعد.</p>
-          </div>
-          <div class="bg-white/5 p-4 rounded-xl border border-[#a67c37]/30">
-            <h4 class="font-bold text-[#e6c485] mb-1">3. نظافة القلم بعد كل تمرين</h4>
-            <p class="text-[#d6c9b4] leading-relaxed">امسح سنّ القلم بقطعة قماش رطبة بعد الانتهاء مباشرة حتى لا يجف الحبر في شق القلم ويُفسد تدفقه في الجلسة القادمة.</p>
-          </div>
-          <div class="bg-white/5 p-4 rounded-xl border border-[#a67c37]/30">
-            <h4 class="font-bold text-[#e6c485] mb-1">4. النظر قبل اليد (المشق البصري)</h4>
-            <p class="text-[#d6c9b4] leading-relaxed">تأمّل أمشاق كبار الخطاطين وقِس الحروف بالنقاط بعينك قبل أن تكتب؛ فالعين الميزان الأول قبل القلم.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. معرض الإلهام واللوحات -->
-      <section class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-r-4 border-[#a67c37] pr-4">
-          <div>
-            <h2 class="font-amiri text-3xl font-bold text-[#1e1915]">معرض الإلهام والتمارين</h2>
-            <p class="text-sm text-[#5c5042]">نماذج وأعمال مختارة من مشق الخط العربي</p>
-          </div>
-        </div>
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- يتم تعبئتها برمجياً -->
-        </div>
-      </section>
-
+      <!-- وصايا يوسف هاوي -->
+      <div class="bg-[#1e1915] text-[#f7f2e7] rounded-2xl p-6 border border-[#a67c37]">
+        <h3 class="text-2xl font-calligraphy font-bold text-[#e3be7d] mb-3">وصايا يوسف هاوي الخط العربي</h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-[#efe5d1] list-disc list-inside leading-relaxed">
+          <li>لا تقسُ على نفسك في الأسابيع الأولى؛ الحرف يُروّض بالتكرار الواعي لا بالسرعة.</li>
+          <li>قارن تمرينك اليومي بتمرينك قبل أسبوع لا بلوحات الأساتذة الكبار حتى لا يُصيبك الإحباط.</li>
+          <li>اعتنِ بأداتك كما تعتني بحرفك؛ فالقلم النظيف والمحبرة المحكمة نصف الإتقان.</li>
+        </ul>
+      </div>
     </div>
   </main>
 
-  <!-- سلة التسوق الجانبية -->
-  <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 hidden justify-end">
-    <div class="bg-[#f7f2e7] w-full max-w-md h-full flex flex-col shadow-2xl border-r-2 border-[#a67c37]">
-      <div class="bg-[#1e1915] text-[#f7f2e7] p-4 flex items-center justify-between border-b border-[#a67c37]">
-        <h3 class="font-amiri text-2xl font-bold text-[#e6c485]">🛒 سلة المشتريات</h3>
-        <button onclick="toggleCart()" class="text-gray-300 hover:text-white text-xl cursor-pointer">✕</button>
+  <!-- سلة التسوق وإتمام الطلب عبر واتساب -->
+  <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-40 hidden justify-end">
+    <div class="w-full max-w-md bg-[#f7f2e7] text-[#1e1915] h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#a67c37]">
+      <div class="p-4 bg-[#1e1915] text-[#f7f2e7] flex items-center justify-between">
+        <h3 class="text-lg font-bold">سلة الطلبات</h3>
+        <button onclick="toggleCart(false)" class="text-[#e3be7d] hover:text-white text-xl font-bold px-2">✕</button>
       </div>
 
-      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
-        <!-- عناصر السلة -->
-      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <div class="p-4 bg-[#ede3cf] border-t gold-border space-y-3">
-        <div class="flex justify-between font-bold text-lg">
-          <span>المجموع الكلي:</span>
-          <span id="cart-total" class="text-[#6b2420]">0 د.ج</span>
+      <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 bg-white border-t heritage-border space-y-3">
+        <div class="flex items-center justify-between text-base font-extrabold text-[#1e1915] pb-1 border-b heritage-border">
+          <span>مجموع المنتجات:</span>
+          <span id="cart-total">0 د.ج</span>
         </div>
 
-        <!-- نموذج إتمام الطلب -->
-        <form onsubmit="submitOrder(event)" class="space-y-2.5 pt-2 border-t gold-border">
-          <input type="text" id="cust-name" required placeholder="الاسم الكامل"
-            class="w-full px-3 py-2 rounded-lg border gold-border bg-white text-sm" />
-          <input type="tel" id="cust-phone" required placeholder="رقم الهاتف (05 / 06 / 07...)"
-            class="w-full px-3 py-2 rounded-lg border gold-border bg-white text-sm" />
-          <select id="cust-wilaya" required class="w-full px-3 py-2 rounded-lg border gold-border bg-white text-sm">
-            <option value="">اختر الولاية...</option>
-            <option value="01 - أدرار">01 - أدرار</option>
-            <option value="03 - الأغواط (أفلو)">03 - الأغواط (أفلو)</option>
-            <option value="16 - الجزائر">16 - الجزائر</option>
-            <option value="19 - سطيف">19 - سطيف</option>
-            <option value="25 - قسنطينة">25 - قسنطينة</option>
-            <option value="31 - وهران">31 - وهران</option>
-            <option value="37 - تندوف">37 - تندوف</option>
-            <option value="ولاية أخرى">ولاية أخرى (توصيل متوفر)</option>
-          </select>
-          <button type="submit" class="w-full bg-[#1e1915] hover:bg-[#332a24] text-[#e6c485] font-bold py-3 rounded-xl transition cursor-pointer shadow">
-            تأكيد الطلب الآن
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
+          <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+        </div>
 
-  <!-- نافذة الإدارة (تجريبية في المتصفح) -->
-  <div id="admin-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#f7f2e7] w-full max-w-lg rounded-2xl border-2 border-[#a67c37] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-[#1e1915] text-[#f7f2e7] p-4 flex items-center justify-between">
-        <h3 class="font-amiri text-xl font-bold text-[#e6c485]">⚙️ إدارة المتجر والمعرض (معاينة محلية)</h3>
-        <button onclick="toggleAdminModal()" class="text-gray-300 hover:text-white cursor-pointer">✕</button>
-      </div>
-      <div class="p-5 overflow-y-auto space-y-5 text-sm">
-        <p class="bg-amber-100/80 border border-amber-400 text-amber-900 p-3 rounded-xl text-xs leading-relaxed">
-          ملاحظة: الإضافات هنا تُحفظ في متصفحك فقط للتجربة. لتثبيت المنتجات للجميع على GitHub، عدّل قائمة <code>defaultProducts</code> داخل ملف <code>index.html</code>.
-        </p>
-
-        <!-- إضافة منتج -->
-        <form onsubmit="addNewProduct(event)" class="space-y-3 border-b gold-border pb-4">
-          <h4 class="font-bold text-base text-[#1e1915]">+ إضافة أداة جديدة للمتجر</h4>
-          <input type="text" id="new-prod-name" required placeholder="اسم الأداة (مثلاً: قلم قصب فارسي 4 ملم)" class="w-full px-3 py-2 rounded-lg border gold-border bg-white" />
-          <div class="grid grid-cols-2 gap-2">
-            <input type="number" id="new-prod-price" required placeholder="السعر بالدينار (د.ج)" class="w-full px-3 py-2 rounded-lg border gold-border bg-white" />
-            <select id="new-prod-cat" class="w-full px-3 py-2 rounded-lg border gold-border bg-white">
-              <option value="أقلام">أقلام</option>
-              <option value="أحبار ومحابر">أحبار ومحابر</option>
-              <option value="ورق وكراسات">ورق وكراسات</option>
-              <option value="أطقم وأدوات">أطقم وأدوات</option>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
+            <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الولاية (69 ولاية) *</label>
+            <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]">
+              <option value="">اختر الولاية...</option>
             </select>
           </div>
-          <input type="text" id="new-prod-desc" required placeholder="وصف مختصر للأداة..." class="w-full px-3 py-2 rounded-lg border gold-border bg-white" />
-          <button type="submit" class="w-full bg-[#a67c37] text-[#1e1915] font-bold py-2 rounded-lg cursor-pointer">حفظ الأداة</button>
-        </form>
+        </div>
 
-        <!-- إضافة لوحة للمعرض -->
-        <form onsubmit="addNewGalleryItem(event)" class="space-y-3">
-          <h4 class="font-bold text-base text-[#1e1915]">+ إضافة عمل لمعرض الإلهام</h4>
-          <input type="text" id="new-gal-title" required placeholder="عنوان اللوحة أو العبارة الخطية" class="w-full px-3 py-2 rounded-lg border gold-border bg-white" />
-          <input type="text" id="new-gal-script" required placeholder="نوع الخط (مثلاً: خط الثلث / المغربي المبسوط)" class="w-full px-3 py-2 rounded-lg border gold-border bg-white" />
-          <button type="submit" class="w-full bg-[#1e1915] text-[#e6c485] font-bold py-2 rounded-lg cursor-pointer">إضافة للمعرض</button>
-        </form>
-      </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">البلدية / العنوان أو مكتب التوصيل *</label>
+          <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">ملاحظات إضافية (اختياري)</label>
+          <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border heritage-border text-sm bg-[#fdfbf7]" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm gold-btn shadow">
+          تأكيد وإرسال الطلب عبر واتساب
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- التذييل -->
-  <footer class="bg-[#1e1915] text-[#d6c9b4] py-8 px-4 border-t-2 border-[#a67c37] mt-12">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
-      <div>
-        <h4 class="font-amiri text-xl font-bold text-[#e6c485]">قلم ومحبرة لأدوات الخط العربي</h4>
-        <p class="text-xs mt-1">بإشراف: يوسف هاوي الخط العربي • خدمة عشاق الحرف العربي</p>
-      </div>
-      <div class="text-xs text-[#a89b87]">
-        جميع الحقوق محفوظة © 2026 - قلم ومحبرة
-      </div>
-    </div>
+  <!-- تذييل الصفحة -->
+  <footer class="bg-[#1e1915] text-[#d6c5a3] text-center py-5 px-4 text-xs border-t border-[#a67c37]/40 mt-10">
+    <p class="font-calligraphy text-base text-[#f7f2e7] mb-1">قلم ومحبرة لأدوات الخط العربي — بإشراف يوسف هاوي الخط العربي</p>
+    <p>الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية) • الطلبات ترسل مباشرة عبر واتساب</p>
   </footer>
 
   <script>
-    // ==================== البيانات الافتراضية (عدّل هنا لتظهر للجميع) ====================
-    const defaultProducts = [
+    const WHATSAPP_NUMBER = "213794767153";
+
+    const WILAYAS_69 = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة",
+      "59 - أفلو", "60 - بريكة", "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة",
+      "64 - قصر الشلالة", "65 - عين وسارة", "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة",
+      "69 - الأبيض سيدي الشيخ"
+    ];
+
+    const PRODUCTS = [
       {
         id: 1,
         name: "طقم أقلام قصب مقطوطة بعناية (3 مقاسات)",
         category: "أقلام",
         price: 1200,
-        icon: "🎋",
-        desc: "قصب صلب منتقى ومقطوط يدوياً بمقاسات 2 ملم، 3 ملم، و4 ملم جاهز للكتابة مباشرة."
+        badge: "أقلام",
+        description: "قصب صلب منتقى ومقطوط يدوياً بمقاسات 2 ملم، 3 ملم، و4 ملم جاهز للكتابة والمشق."
       },
       {
         id: 2,
         name: "قلم قصب جاوي (هندام) صلب",
         category: "أقلام",
         price: 850,
-        icon: "✒️",
-        desc: "قلم جاوي أصيل يتميز بمتانة السنّ ودقة الحواف للخطوط الدقيقة والنسخ والرقعة."
+        badge: "أقلام",
+        description: "قلم جاوي أصيل يتميز بمتانة السن ودقة الحواف للخطوط الدقيقة والنسخ والرقعة."
       },
       {
         id: 3,
         name: "حبر سناجي تقليدي أسود داكن (50 مل)",
         category: "أحبار ومحابر",
         price: 950,
-        icon: "🖤",
-        desc: "حبر عربي أصيل بسواد فاحم ولمعة خفيفة، قابل للمسح والتصحيح على الورق المقهر."
+        badge: "أحبار ومحابر",
+        description: "حبر عربي أصيل بسواد فاحم ولمعة خفيفة، مناسب للمشق واللوحات على الورق المقهر."
       },
       {
         id: 4,
-        name: "محبرة زجاجية مع خيوط الليقة الحريرية",
+        name: "حبر بني دافئ للمشق والتمارين (50 مل)",
         category: "أحبار ومحابر",
-        price: 1100,
-        icon: "🏺",
-        desc: "محبرة محكمة الإغلاق مزودة بليقة حرير طبيعي لضبط كمية الحبر على سنّ القلم."
+        price: 900,
+        badge: "أحبار ومحابر",
+        description: "انسيابية متوازنة تساعد المبتدئين والخطاطين على متابعة تفاصيل الحرف واتجاه القطّ."
       },
       {
         id: 5,
-        name: "رزمة ورق كوشيه مصقول للتمرين (50 ورقة A4)",
+        name: "رزمة ورق صقيل مخصص للتدريب والمشق (25 ورقة)",
         category: "ورق وكراسات",
-        price: 750,
-        icon: "📄",
-        desc: "ورق أملس عالي الجودة يمنع تشرّب الحبر ويحافظ على نعومة انزلاق القصب."
+        price: 1100,
+        badge: "ورق وكراسات",
+        description: "ملمس ناعم يقلل من تشرب الحبر ويحافظ على حدة الحروف أثناء التمرين اليومي."
       },
       {
         id: 6,
-        name: "ورق مقهر يدوي فاخر للوحات الفنية (5 أوراق)",
-        category: "ورق وكراسات",
-        price: 1500,
-        icon: "📜",
-        desc: "ورق معالج ومصقول يدوياً بلون عتيق دافئ مخصص للأعمال الفنية واللوحات النهائية."
-      },
-      {
-        id: 7,
-        name: "طقم المبتدئ المتكامل للخط العربي",
+        name: "طقم البداية للخطاط المبتدئ",
         category: "أطقم وأدوات",
-        price: 2900,
-        icon: "🎁",
-        desc: "يشمل قلمين قصب مقطوطين، حبر سناجي، محبرة بالليقة، ودفتر تمرين مصقول."
-      },
-      {
-        id: 8,
-        name: "مقطّ عظمي صلب لبري وقطّ الأقلام",
-        category: "أطقم وأدوات",
-        price: 900,
-        icon: "🔪",
-        desc: "مقطّ متين يوفر سطحاً مستوياً لقص سن القلم بدقة دون إتلاف الشفرة."
+        price: 2400,
+        badge: "أطقم وأدوات",
+        description: "يضم قلم قصب مقطوطاً، محبرة بحبر أسود، وورقاً للتدريب ليبدأ الهاوي خطواته الأولى بثقة."
       }
     ];
 
-    const scriptsData = [
-      {
-        name: "الخط المغربي المبسوط",
-        pen: "قصب مشطوف أو مستوٍ (2 - 4 ملم)",
-        usage: "المصاحف الشريفة، الوثائق التاريخية، واللوحات التراثية المغاربية.",
-        desc: "يتميز باستدارة حروفه، امتداداته الأفقية الرشيقة، وجمال توازن النقاط والحركات."
-      },
-      {
-        name: "خط الثلث",
-        pen: "قلم قصب عريض (4 - 8 ملم)",
-        usage: "اللوحات الفنية الكبرى، عناوين السور، والزخارف المعمارية.",
-        desc: "يُلقب بأمّ الخطوط العربية؛ يمتاز بمرونة عالية، تراكب بديع، وصعوبة تتطلب إتقاناً ومراساً."
-      },
-      {
-        name: "خط النسخ",
-        pen: "قلم دقيق (1.5 - 3 ملم)",
-        usage: "كتابة المصاحف، الكتب، والمطبوعات الواضحة.",
-        desc: "خط رصين يجمع بين الوضوح التام والجمال الهندسي المتوازن في أحجام الحروف."
-      },
-      {
-        name: "خط الرقعة",
-        pen: "قلم متوسط (2 - 3 ملم)",
-        usage: "الكتابة اليومية السريعة، العناوين، وبداية تعلم قواعد الخط.",
-        desc: "أبسط الخطوط قاعدةً وأسرعها كتابةً، حروفه قصيرة مستقيمة وقليلة الانحناءات."
-      },
-      {
-        name: "الخط الديواني",
-        pen: "قلم مرن (2 - 4 ملم)",
-        usage: "الدواوين السلطانية، الإهداءات، والشهادات التقديرية.",
-        desc: "يمتاز بانسيابيته العالية واستدارة جميع حروفه وتداخلها كأنها نسيج متلاحم."
-      },
-      {
-        name: "الخط الفارسي (النستعليق)",
-        pen: "قلم مائل القط (2 - 4 ملم)",
-        usage: "الأبيات الشعرية، الحكم، واللوحات الأدبية.",
-        desc: "يُعرف برشاقته وانحدار كلماته من اليمين إلى اليسار مع تفاوت بديع بين دقة الحرف وسُمكه."
+    let selectedCategory = "الكل";
+    let cart = [];
+
+    function populateWilayas() {
+      const select = document.getElementById("customer-wilaya");
+      WILAYAS_69.forEach((wilaya) => {
+        const option = document.createElement("option");
+        option.value = wilaya;
+        option.textContent = wilaya;
+        select.appendChild(option);
+      });
+    }
+
+    function switchTab(tab) {
+      const storeEl = document.getElementById("tab-store");
+      const guideEl = document.getElementById("tab-guide");
+      const navStore = document.getElementById("nav-store");
+      const navGuide = document.getElementById("nav-guide");
+
+      if (tab === "store") {
+        storeEl.classList.remove("hidden");
+        guideEl.classList.add("hidden");
+        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
+        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
+      } else {
+        storeEl.classList.add("hidden");
+        guideEl.classList.remove("hidden");
+        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
+        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
       }
-    ];
-
-    const defaultGallery = [
-      { title: "وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ", script: "خط الثلث الجلي • حبر سناجي على ورق مقهر" },
-      { title: "الحُرُوفُ تَحْكِي شَغَفَ صَاحِبِهَا", script: "الخط المغربي المبسوط • قلم قصب 3 ملم" },
-      { title: "الصَّبْرُ مِفْتَاحُ إِتْقَانِ القَلَمِ", script: "خط الرقعة • تمرين يومي" }
-    ];
-
-    // ==================== إدارة الحالة ====================
-    let products = JSON.parse(localStorage.getItem('qalam_products')) || defaultProducts;
-    let gallery = JSON.parse(localStorage.getItem('qalam_gallery')) || defaultGallery;
-    let cart = JSON.parse(localStorage.getItem('qalam_cart')) || [];
-    let currentCategory = 'الكل';
-
-    function switchSection(section) {
-      document.getElementById('section-store').classList.toggle('hidden', section !== 'store');
-      document.getElementById('section-encyclopedia').classList.toggle('hidden', section !== 'encyclopedia');
-      document.getElementById('nav-store').classList.toggle('tab-active', section === 'store');
-      document.getElementById('nav-encyclopedia').classList.toggle('tab-active', section === 'encyclopedia');
     }
 
     function setCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.textContent.includes(cat) || (cat === 'الكل' && btn.textContent === 'الكل')) {
-          btn.className = 'cat-btn bg-[#1e1915] text-[#f7f2e7] px-3.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer';
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white";
         } else {
-          btn.className = 'cat-btn bg-[#ede3cf] text-[#1e1915] hover:bg-[#e2d4b7] px-3.5 py-1.5 rounded-xl text-sm font-medium cursor-pointer';
+          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium bg-[#f7f2e7] text-[#1e1915] border heritage-border hover:bg-[#ede3cf]";
         }
       });
       renderProducts();
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('products-grid');
-      const search = document.getElementById('search-input').value.trim().toLowerCase();
+    function formatDZD(amount) {
+      return `${Number(amount).toLocaleString("en-US")} د.ج`;
+    }
 
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === 'الكل' || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search);
-        return matchCat && matchSearch;
+    function renderProducts() {
+      const query = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const grid = document.getElementById("products-grid");
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = selectedCategory === "الكل" || p.category === selectedCategory;
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-[#5c5042]">لا توجد أدوات مطابقة لبحثك حالياً.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white/80 rounded-2xl border heritage-border text-sm text-[#5a4e42]">لا توجد منتجات مطابقة للبحث أو التصنيف المحدد.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="bg-white rounded-2xl border gold-border card-shadow p-5 flex flex-col justify-between transition hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs px-2.5 py-1 rounded-full bg-[#ede3cf] text-[#6b2420] font-bold">${p.category}</span>
-              <span class="text-3xl">${p.icon || '✒️'}</span>
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="bg-white rounded-2xl border heritage-border p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f7f2e7] text-[#6b2420] border heritage-border">${p.badge}</span>
+                <span class="text-base font-extrabold text-[#1e1915]">${formatDZD(p.price)}</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#1e1915] mb-2 leading-snug">${p.name}</h3>
+              <p class="text-sm text-[#53473c] leading-relaxed mb-5">${p.description}</p>
             </div>
-            <h3 class="font-amiri text-2xl font-bold text-[#1e1915] mb-2">${p.name}</h3>
-            <p class="text-sm text-[#5c5042] leading-relaxed mb-4">${p.desc}</p>
-          </div>
-          <div class="pt-4 border-t gold-border flex items-center justify-between">
-            <span class="text-lg font-extrabold text-[#6b2420]">${p.price.toLocaleString()} د.ج</span>
-            <button onclick="addToCart(${p.id})" class="bg-[#1e1915] hover:bg-[#a67c37] hover:text-[#1e1915] text-[#e6c485] px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+            <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-xl text-sm font-bold gold-btn">
               + أضف للسلة
             </button>
-          </div>
-        </div>
-      `).join('');
+          </article>
+        `
+        )
+        .join("");
     }
 
-    function renderEncyclopedia() {
-      document.getElementById('scripts-grid').innerHTML = scriptsData.map(s => `
-        <div class="bg-white rounded-2xl p-5 border gold-border card-shadow flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <h3 class="font-amiri text-2xl font-bold text-[#6b2420]">${s.name}</h3>
-            <p class="text-sm text-[#3d342b] leading-relaxed">${s.desc}</p>
-            <div class="text-xs bg-[#fcf9f2] p-2.5 rounded-lg border gold-border space-y-1">
-              <div><strong>القلم المناسب:</strong> ${s.pen}</div>
-              <div><strong>الاستخدام:</strong> ${s.usage}</div>
-            </div>
-          </div>
-          <button onclick="switchSection('store'); setCategory('أقلام');" class="text-xs font-bold text-[#a67c37] hover:underline text-right cursor-pointer">
-            ← تصفح أقلام هذا الخط في المتجر
-          </button>
-        </div>
-      `).join('');
+    function addToCart(productId) {
+      const product = PRODUCTS.find((item) => item.id === productId);
+      if (!product) return;
 
-      document.getElementById('gallery-grid').innerHTML = gallery.map(g => `
-        <div class="bg-[#1e1915] text-[#f7f2e7] rounded-2xl p-6 border border-[#a67c37]/60 shadow-lg flex flex-col justify-between min-h-[180px]">
-          <p class="font-amiri text-2xl md:text-3xl text-center text-[#e6c485] my-auto py-4 leading-loose">
-            « ${g.title} »
-          </p>
-          <div class="text-xs text-[#d6c9b4] border-t border-[#a67c37]/30 pt-3 text-center">
-            ${g.script}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ==================== السلة والطلبات ====================
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      const existing = cart.find(c => c.id === id);
+      const existing = cart.find((item) => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...item, qty: 1 });
+        cart.push({ ...product, qty: 1 });
       }
-      saveCart();
       updateCartUI();
+      toggleCart(true);
     }
 
-    function changeQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex((item) => item.id === productId);
       if (idx === -1) return;
       cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
       updateCartUI();
-    }
-
-    function saveCart() {
-      localStorage.setItem('qalam_cart', JSON.stringify(cart));
     }
 
     function updateCartUI() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      document.getElementById('cart-count').textContent = count;
-      document.getElementById('cart-total').textContent = total.toLocaleString() + ' د.ج';
+      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
 
-      const container = document.getElementById('cart-items');
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalCount;
+      totalEl.textContent = formatDZD(totalPrice);
+
       if (cart.length === 0) {
-        container.innerHTML = `<p class="text-center text-sm text-[#5c5042] py-10">السلة فارغة حالياً. اختر أدواتك من المتجر.</p>`;
+        itemsEl.innerHTML = `<div class="text-center py-12 text-sm text-[#6b5d4f]">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
         return;
       }
 
-      container.innerHTML = cart.map(item => `
-        <div class="bg-white p-3 rounded-xl border gold-border flex items-center justify-between gap-2">
-          <div>
-            <h4 class="font-bold text-sm text-[#1e1915]">${item.name}</h4>
-            <span class="text-xs text-[#6b2420] font-bold">${(item.price * item.qty).toLocaleString()} د.ج</span>
+      itemsEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="bg-white rounded-xl border heritage-border p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-[#1e1915] truncate">${item.name}</p>
+              <p class="text-xs text-[#6b2420] font-bold mt-0.5">${formatDZD(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-[#f7f2e7] border heritage-border font-bold text-sm">-</button>
+              <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-[#f7f2e7] border heritage-border font-bold text-sm">+</button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-[#ede3cf] font-bold cursor-pointer">-</button>
-            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-[#ede3cf] font-bold cursor-pointer">+</button>
-          </div>
-        </div>
-      `).join('');
+        `
+        )
+        .join("");
     }
 
-    function toggleCart() {
-      const drawer = document.getElementById('cart-drawer');
-      drawer.classList.toggle('hidden');
-      drawer.classList.toggle('flex');
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+        drawer.classList.add("flex");
+      } else {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+      }
     }
 
-    function submitOrder(e) {
+    function submitOrderToWhatsApp(e) {
       e.preventDefault();
       if (cart.length === 0) {
-        alert('يرجى إضافة أداة واحدة على الأقل إلى السلة قبل تأكيد الطلب.');
+        alert("يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.");
         return;
       }
-      const name = document.getElementById('cust-name').value;
-      const wilaya = document.getElementById('cust-wilaya').value;
-      alert(`شكراً لك يا ${name}!\nتم استلام طلبك بنجاح للتوصيل إلى (${wilaya}).\nسيتواصل معك فريق قلم ومحبرة قريباً لتأكيد الإرسال.`);
-      cart = [];
-      saveCart();
-      updateCartUI();
-      toggleCart();
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const wilaya = document.getElementById("customer-wilaya").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const notes = document.getElementById("customer-notes").value.trim();
+
+      const lines = cart.map(
+        (item, index) => `${index + 1}. ${item.name} — الكمية: ${item.qty} — السعر: ${formatDZD(item.price * item.qty)}`
+      );
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const message = [
+        "*طلب جديد — قلم ومحبرة لأدوات الخط العربي*",
+        "----------------------------------------",
+        `*الزبون:* ${name}`,
+        `*الهاتف:* ${phone}`,
+        `*الولاية:* ${wilaya}`,
+        `*العنوان / المكتب:* ${address}`,
+        notes ? `*ملاحظات:* ${notes}` : null,
+        "----------------------------------------",
+        "*المنتجات المطلوبة:*",
+        ...lines,
+        "----------------------------------------",
+        `*المجموع (دون احتساب التوصيل):* ${formatDZD(totalPrice)}`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
-    // ==================== الإدارة المحلية ====================
-    function toggleAdminModal() {
-      const modal = document.getElementById('admin-modal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
-    }
-
-    function addNewProduct(e) {
-      e.preventDefault();
-      const newProd = {
-        id: Date.now(),
-        name: document.getElementById('new-prod-name').value,
-        price: Number(document.getElementById('new-prod-price').value),
-        category: document.getElementById('new-prod-cat').value,
-        desc: document.getElementById('new-prod-desc').value,
-        icon: '✒️'
-      };
-      products.unshift(newProd);
-      localStorage.setItem('qalam_products', JSON.stringify(products));
-      renderProducts();
-      e.target.reset();
-      toggleAdminModal();
-    }
-
-    function addNewGalleryItem(e) {
-      e.preventDefault();
-      gallery.unshift({
-        title: document.getElementById('new-gal-title').value,
-        script: document.getElementById('new-gal-script').value
-      });
-      localStorage.setItem('qalam_gallery', JSON.stringify(gallery));
-      renderEncyclopedia();
-      e.target.reset();
-      toggleAdminModal();
-    }
-
-    // التشغيل الأولي
+    populateWilayas();
     renderProducts();
-    renderEncyclopedia();
     updateCartUI();
   </script>
 </body>
