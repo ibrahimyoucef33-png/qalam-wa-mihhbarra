@@ -1,893 +1,427 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قلم ومحبرة لأدوات الخط العربي | بإشراف يوسف هاوي الخط العربي</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --parchment: #f7f2e7;
-      --parchment-dark: #ede3cf;
-      --surface: #ffffff;
-      --surface-soft: #fdfbf7;
-      --ink: #1e1915;
-      --ink-muted: #53473c;
-      --border-gold: rgba(166, 124, 55, 0.35);
-      --gold: #a67c37;
-      --gold-light: #c89d54;
-      --burgundy: #6b2420;
-    }
-
-    html.dark {
-      --parchment: #12100e;
-      --parchment-dark: #1c1815;
-      --surface: #1b1714;
-      --surface-soft: #241f1b;
-      --ink: #f5eee1;
-      --ink-muted: #c9baa1;
-      --border-gold: rgba(200, 157, 84, 0.32);
-      --gold: #c89d54;
-      --gold-light: #e3be7d;
-      --burgundy: #8f322c;
-    }
-
-    body {
-      background-color: var(--parchment);
-      color: var(--ink);
-      font-family: 'Tajawal', sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .font-calligraphy {
-      font-family: 'Amiri', serif;
-    }
-
-    .theme-surface {
-      background-color: var(--surface);
-      color: var(--ink);
-      border-color: var(--border-gold);
-    }
-
-    .theme-soft {
-      background-color: var(--surface-soft);
-      color: var(--ink);
-      border-color: var(--border-gold);
-    }
-
-    .theme-parchment-chip {
-      background-color: var(--parchment);
-      color: var(--ink);
-      border-color: var(--border-gold);
-    }
-
-    .theme-muted {
-      color: var(--ink-muted);
-    }
-
-    .heritage-border {
-      border-color: var(--border-gold);
-    }
-
-    .gold-btn {
-      background: linear-gradient(135deg, #b88a3e, #8c6424);
-      color: #fffdf8;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .gold-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-    }
-
-    /* حركات شاشة الترحيب: المحبرة ثم ارتفاع الريشة ثم اسم الصفحة والرسالة */
-    @keyframes inkwellPop {
-      0% { opacity: 0; transform: scale(0.82) translateY(12px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes featherLift {
-      0% { opacity: 0; transform: translate(6px, 14px) rotate(12deg); }
-      45% { opacity: 1; }
-      100% { opacity: 1; transform: translate(0, -6px) rotate(-6deg); }
-    }
-
-    @keyframes titleReveal {
-      0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.04em; }
-      100% { opacity: 1; transform: translateY(0); letter-spacing: 0; }
-    }
-
-    @keyframes subtitleReveal {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-inkwell {
-      animation: inkwellPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .animate-feather {
-      opacity: 0;
-      transform-origin: 50% 80%;
-      animation: featherLift 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
-    }
-
-    .animate-brand-title {
-      opacity: 0;
-      animation: titleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
-    }
-
-    .animate-welcome-msg {
-      opacity: 0;
-      animation: subtitleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة إيميلي | @em.ily.library</title>
+<link rel="icon" type="image/jpeg" href="emily-profile.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{lavender:{50:'#fbf8fd',100:'#f5eefb',200:'#ebdcf7',300:'#dbc2f0',400:'#c49ce5',500:'#a872d5',600:'#8d50bf',700:'#743ca3',800:'#603385',900:'#502c6e'},plum:'#341a4a',cream:'#fffdf9'},fontFamily:{sans:['Tajawal','sans-serif'],serif:['Amiri','serif']},animation:{bob:'bob 2.8s ease-in-out infinite'},keyframes:{bob:{'50%':{transform:'translateY(-8px)'}}}}}}
+</script>
+<style type="text/tailwindcss">
+html{scroll-behavior:smooth}
+body{@apply bg-lavender-50 text-plum font-sans}
+#splash-screen{background:radial-gradient(circle at 20% 20%,#ffffffc7,transparent 55%),radial-gradient(circle at 80% 80%,#dbc2f08c,transparent 60%),linear-gradient(160deg,#f7f1fc,#efe3fa 55%,#f9f5fd)}
+.card{@apply bg-white border border-lavender-200 rounded-3xl overflow-hidden;box-shadow:0 10px 30px -10px #743ca31f}
+.title{@apply font-serif text-2xl sm:text-3xl font-bold text-plum}
+.kicker{@apply text-xs font-bold text-lavender-600}
+.btn{@apply px-6 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition shadow}
+.field{@apply w-full px-3.5 py-2 rounded-xl border border-lavender-200 text-sm bg-white focus:outline-none focus:border-lavender-600}
+.logo{@apply w-20 h-20 rounded-3xl bg-white border border-lavender-300 text-lavender-700 flex items-center justify-center shadow-lg animate-bob shrink-0}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
+<div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 px-6 text-center transition-opacity duration-700">
+  <div class="logo text-4xl">📖</div>
+  <span class="px-4 py-1 rounded-full bg-white text-lavender-800 text-sm font-bold">مكتبة إيميلي <span dir="ltr">@em.ily.library</span></span>
+  <p id="typing-text" class="max-w-xl min-h-[96px] font-serif text-2xl sm:text-4xl leading-relaxed"></p>
+  <button id="enter-store-btn" onclick="closeSplash()" class="hidden btn bg-lavender-700 text-white">دخول إلى المكتبة ✨</button>
+  <button onclick="closeSplash()" class="text-xs text-lavender-800 underline">تخطي المقدمة</button>
+</div>
 
-  <!-- شاشة الترحيب المتحركة -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#17120e] via-[#221b15] to-[#14100d] text-[#f7f2e7] px-5 transition-opacity duration-500">
-    <button
-      type="button"
-      onclick="dismissSplash()"
-      class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-[#e8d5b0] border border-[#c89d54]/40 transition"
-    >
-      تخطي ←
-    </button>
-
-    <div class="max-w-lg w-full text-center flex flex-col items-center">
-      <!-- شعار محبرة وريشة ترفع من المحبرة -->
-      <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#2c2219]/90 border-2 border-[#c89d54]/60 shadow-2xl flex items-center justify-center mb-5 relative overflow-hidden">
-        <svg viewBox="0 0 180 180" class="w-32 h-32 sm:w-36 sm:h-36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار محبرة وريشة ترفع من المحبرة">
-          <!-- توهج خلفي خفيف -->
-          <circle cx="90" cy="96" r="56" fill="#a67c37" fill-opacity="0.12" />
-
-          <!-- الريشة التي ترتفع من المحبرة -->
-          <g class="animate-feather">
-            <path d="M92 104 C104 72, 124 42, 146 22 C142 46, 128 74, 104 98 Z" fill="#f7f2e7" stroke="#c89d54" stroke-width="2" />
-            <path d="M90 107 L142 26" stroke="#8c6424" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M106 84 L120 82 M114 70 L129 67 M122 56 L136 53" stroke="#d6c5a3" stroke-width="1.3" stroke-linecap="round" />
-            <!-- سن الريشة السفلي داخل فوهة المحبرة -->
-            <path d="M87 109 L94 103 L91 114 Z" fill="#c89d54" />
-          </g>
-
-          <!-- المحبرة -->
-          <g class="animate-inkwell">
-            <!-- عنق وفوهة المحبرة -->
-            <rect x="69" y="96" width="42" height="12" rx="4" fill="#3a2d22" stroke="#c89d54" stroke-width="2" />
-            <!-- جسم المحبرة الزجاجي/التراثي -->
-            <path d="M54 114 C54 109, 60 108, 66 108 L114 108 C120 108, 126 109, 126 114 L132 142 C133 148, 128 153, 122 153 L58 153 C52 153, 47 148, 48 142 Z" fill="#291f17" stroke="#c89d54" stroke-width="2.2" />
-            <!-- مستوى الحبر داخل المحبرة -->
-            <path d="M53 128 H127 L130 142 C131 146, 127 150, 122 150 H58 C53 150, 49 146, 50 142 Z" fill="#120e0b" />
-            <!-- لمعة زجاجية على المحبرة -->
-            <path d="M62 117 L59 143" stroke="#e3be7d" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-        </svg>
-      </div>
-
-      <!-- اسم الصفحة -->
-      <h2 class="animate-brand-title text-4xl sm:text-5xl font-calligraphy font-bold text-[#f7f2e7] mb-2">
-        قلم ومحبرة
-      </h2>
-
-      <!-- الرسالة الترحيبية -->
-      <div class="animate-welcome-msg space-y-2">
-        <p class="text-base sm:text-lg text-[#e3be7d] font-bold">
-          أهلاً بك في عالم الخط العربي وأدواته الأصيلة
-        </p>
-        <p class="text-xs sm:text-sm text-[#d6c5a3] max-w-md mx-auto leading-relaxed">
-          بإشراف الخطاط يوسف هاوي الخط العربي — اختر أدواتك، تصفح موسوعة الخطوط، وأرسل طلبك مباشرة عبر واتساب.
-        </p>
-        <button
-          type="button"
-          onclick="dismissSplash()"
-          class="mt-4 px-6 py-2.5 rounded-xl text-sm font-bold gold-btn shadow-lg"
-        >
-          دخول المتجر
-        </button>
-      </div>
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lavender-200">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="emily-profile.jpg" alt="بروفايل مكتبة إيميلي" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-full bg-lavender-200 flex items-center justify-center font-bold&quot;>إ</span>'" class="w-12 h-12 rounded-full object-cover border-2 border-lavender-400">
+      <div><h1 class="font-extrabold text-lg sm:text-xl">مكتبة إيميلي</h1><p class="text-xs text-lavender-700" dir="ltr">@em.ily.library</p></div>
+    </a>
+    <div class="flex items-center gap-2">
+      <button onclick="goSearch()" aria-label="بحث" class="w-9 h-9 rounded-full bg-lavender-100">🔍</button>
+<button onclick="toggleCart()" class="px-4 py-2 rounded-full bg-lavender-700 text-white text-sm font-bold">🛍️ السلة <span id="cart-count" class="inline-block px-2 rounded-full bg-white text-plum text-xs">0</span></button>
+      <button onclick="$id('menu').classList.toggle('hidden')" aria-label="القائمة" class="w-9 h-9 rounded-full bg-lavender-100 text-xl">☰</button>
     </div>
   </div>
+<nav id="menu" class="hidden max-w-5xl mx-auto px-4 pb-3"><a href="#top" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">الرئيسية</a><a href="#books-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">المتجر</a><a href="#cats-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">الأقسام</a><a href="#offers-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">العروض</a><a href="#about-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">من نحن</a><a href="#contact" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">اتصل بنا</a></nav>
+</header>
 
-  <!-- الشريط العلوي -->
-  <header class="bg-[#1e1915] text-[#f7f2e7] border-b-2 border-[#a67c37] sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          onclick="openSplash()"
-          title="إعادة عرض شاشة الترحيب"
-          class="w-11 h-11 rounded-full bg-[#a67c37]/20 hover:bg-[#a67c37]/35 border border-[#c89d54] flex items-center justify-center text-2xl font-calligraphy text-[#c89d54] transition"
-        >
-          ق
-        </button>
-        <div>
-          <h1 class="text-xl sm:text-2xl font-calligraphy font-bold text-[#f7f2e7] leading-tight">
-            قلم ومحبرة لأدوات الخط العربي
-          </h1>
-          <p class="text-xs text-[#d6c5a3]">بإشراف: يوسف هاوي الخط العربي</p>
-        </div>
-      </div>
-
-      <nav class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-        <button onclick="switchTab('store')" id="nav-store" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white">
-          المتجر والأدوات
-        </button>
-        <button onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40">
-          ركن الخطاط والموسوعة
-        </button>
-
-        <!-- زر وضعية الليل والنهار مثل الهاتف -->
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          onclick="toggleTheme()"
-          aria-label="تبديل وضعية الليل والنهار"
-          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#2c241e] hover:bg-[#3a3028] text-[#f7f2e7] border border-[#c89d54]/50 flex items-center gap-2 transition"
-        >
-          <span id="theme-icon" class="text-base leading-none">🌙</span>
-          <span id="theme-label">ليلي</span>
-          <span class="w-9 h-5 rounded-full bg-[#14100d] border border-[#c89d54]/40 p-0.5 flex items-center transition">
-            <span id="theme-knob" class="w-4 h-4 rounded-full bg-[#c89d54] transition-transform duration-200 translate-x-0"></span>
-          </span>
-        </button>
-
-        <button onclick="toggleCart(true)" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#6b2420] hover:bg-[#7d2a25] text-white flex items-center gap-2 border border-[#c89d54]/40">
-          <span>السلة</span>
-          <span id="cart-count" class="bg-[#c89d54] text-[#1e1915] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-        </button>
-      </nav>
+<main id="top" class="flex-1">
+<section class="bg-gradient-to-b from-lavender-100 to-white border-b border-lavender-200">
+  <div class="max-w-5xl mx-auto px-4 py-10 text-center space-y-5">
+    <div class="flex items-center justify-between">
+      <div class="text-right"><span class="block font-serif text-2xl font-bold">مكتبة إيميلي</span><span class="text-xs text-lavender-700" dir="ltr">@em.ily.library</span></div>
+      <div class="logo text-4xl" title="الشعار المتحرك لمكتبة إيميلي">📖</div>
     </div>
-  </header>
-
-  <!-- مقدمة المتجر -->
-  <section class="bg-[#241e19] text-[#f7f2e7] border-b border-[#a67c37]/40">
-    <div class="max-w-7xl mx-auto px-4 py-9 text-center">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#a67c37]/20 text-[#e3be7d] border border-[#a67c37]/50 mb-3">
-        أصالة الحرف وجودة الأداة • توصيل لجميع الولايات الـ 69
-      </span>
-      <h2 class="text-2xl sm:text-4xl font-calligraphy font-bold text-[#f7f2e7] mb-3">
-        حيث يلتقي شغف الحرف العربي بأجود الأقلام والمحابر
-      </h2>
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#dfd2b8] leading-relaxed">
-        نوفر للخطاطين والهواة أقلام القصب المنتقاة، الأحبار التقليدية، الورق المقهر، وأطقم المشق، مع شروحات ووصايا من واقع التجربة والممارسة، وإرسال مباشر للطلبات عبر واتساب.
-      </p>
-    </div>
-  </section>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
-
-    <!-- قسم المتجر -->
-    <div id="tab-store">
-      <!-- شريط البحث والفلترة -->
-      <div class="theme-surface border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between" style="display:none">
-        <div class="flex flex-wrap gap-2" id="category-buttons">
-          <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white">الكل</button>
-          <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">ورق وكراسات</button>
-        </div>
-
-        <input
-          type="text"
-          id="search-input"
-          oninput="renderProducts()"
-          placeholder="ابحث عن قلم قصب، حبر، ورق مقهر..."
-          class="w-full md:w-72 px-4 py-2 rounded-xl border theme-soft text-sm focus:outline-none focus:border-[#a67c37]"
-        />
-      </div>
-
-      <!-- شبكة المنتجات -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-
-    <!-- قسم ركن الخطاط والموسوعة -->
-    <div id="tab-guide" class="hidden space-y-8">
-      <!-- دليل الأدوات للمبتدئين -->
-      <div class="theme-surface border rounded-2xl p-6 shadow-sm">
-        <h3 class="text-2xl font-calligraphy font-bold mb-2">دليل الأدوات للمبتدئين</h3>
-        <p class="text-sm theme-muted mb-5">خطوات عملية لاختيار الأداة المناسبة لبدايتك في الخط العربي دون تعقيد أو إسراف.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-bold text-[#c89d54] mb-1.5">1. اختيار القلم</h4>
-            <p class="text-sm leading-relaxed">ابدأ بقلم قصب متوسط العرض (حوالي 2 إلى 3 ملم) لخط الرقعة أو النسخ، وتأكد من استواء سنّ القلم واعتدال شقّه ليكون جريان الحبر سلساً.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-bold text-[#c89d54] mb-1.5">2. الحبر والمحبرة</h4>
-            <p class="text-sm leading-relaxed">استخدم حبرا متوازناً لا هو شديد السيولة فيسيح على الورق ولا هو غليظ يعيق حركة القلم، وضع داخل المحبرة ليفة أو قطناً طبيعياً لضبط الكمية.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-bold text-[#c89d54] mb-1.5">3. الورق ووضعية الجلوس</h4>
-            <p class="text-sm leading-relaxed">اختر ورقاً صقيلاً أو مقهراً مناسباً لنوع القلم والحبر، واجلس بوضعية مريحة تمنح معصمك حرية الحركة والانضباط الهندسي.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- موسوعة الخطوط العربية -->
-      <div class="theme-surface border rounded-2xl p-6 shadow-sm">
-        <h3 class="text-2xl font-calligraphy font-bold mb-2">موسوعة الخطوط العربية</h3>
-        <p class="text-sm theme-muted mb-5">لمحة موجزة عن أبرز الخطوط العربية وروح كل خط.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">خط الثلث</h4>
-            <p class="text-sm theme-muted mt-1">سلطان الخطوط العربية؛ يتميز بالمرونة وتنوع الزوايا والليونة في الحروف، ويتطلب صبراً ومشقاً مستمراً.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">خط النسخ</h4>
-            <p class="text-sm theme-muted mt-1">واضح، متوازن، وسهل القراءة؛ اشتُهر في نسخ الكتب والمصاحف لما يجمع بين الجمال والوضوح.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">خط الرقعة</h4>
-            <p class="text-sm theme-muted mt-1">عملي وسريع في الكتابة اليومية؛ يميل إلى البساطة والاختصار وقصر الحركات والمدود.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">الخط المغربي المبسوط</h4>
-            <p class="text-sm theme-muted mt-1">عريق في المدرسة المغاربية؛ يمتاز بتقوساته الواسعة ونقطه المميزة وروحه التراثية الأصيلة.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">الخط الفارسي (النستعليق)</h4>
-            <p class="text-sm theme-muted mt-1">انسيابي رشيق يميل نزولاً من اليمين إلى اليسار، يمنح العناوين والأبيات الشعرية خفة وانسيابية لافتة.</p>
-          </div>
-          <div class="p-4 rounded-xl theme-parchment-chip border">
-            <h4 class="font-calligraphy text-xl font-bold">الخط الديواني</h4>
-            <p class="text-sm theme-muted mt-1">زخرفي متشابك الحروف؛ استُخدم في المراسلات والوثائق الرسمية ويمنح التكوين طابعاً احتفالياً أنيقاً.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- وصايا يوسف هاوي -->
-      <div class="bg-[#1e1915] text-[#f7f2e7] rounded-2xl p-6 border border-[#a67c37]">
-        <h3 class="text-2xl font-calligraphy font-bold text-[#e3be7d] mb-3">وصايا يوسف هاوي الخط العربي</h3>
-        <ul class="space-y-2.5 text-sm sm:text-base text-[#efe5d1] list-disc list-inside leading-relaxed">
-          <li>لا تقسُ على نفسك في الأسابيع الأولى؛ الحرف يُروّض بالتكرار الواعي لا بالسرعة.</li>
-          <li>قارن تمرينك اليومي بتمرينك قبل أسبوع لا بلوحات الأساتذة الكبار حتى لا يُصيبك الإحباط.</li>
-          <li>اعتنِ بأداتك كما تعتني بحرفك؛ فالقلم النظيف والمحبرة المحكمة نصف الإتقان.</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-
-  <!-- سلة التسوق وإتمام الطلب عبر واتساب -->
-  <div id="cart-drawer" class="fixed inset-0 bg-black/65 z-40 hidden justify-end">
-    <div class="w-full max-w-md theme-parchment-chip h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#a67c37]">
-      <div class="p-4 bg-[#1e1915] text-[#f7f2e7] flex items-center justify-between">
-        <h3 class="text-lg font-bold">سلة الطلبات</h3>
-        <button onclick="toggleCart(false)" class="text-[#e3be7d] hover:text-white text-xl font-bold px-2">✕</button>
-      </div>
-
-      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-
-      <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 theme-surface border-t space-y-3">
-        <div class="flex items-center justify-between text-base font-extrabold pb-1 border-b heritage-border">
-          <span>مجموع المنتجات:</span>
-          <span id="cart-total">0 د.ج</span>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
-          <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
-            <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">الولاية (69 ولاية) *</label>
-            <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border theme-soft text-sm">
-              <option value="">اختر الولاية...</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">البلدية / العنوان أو مكتب التوصيل *</label>
-          <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">ملاحظات إضافية (اختياري)</label>
-          <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm gold-btn shadow">
-          تأكيد وإرسال الطلب عبر واتساب
-        </button>
-      </form>
+    <span class="inline-block px-4 py-1 rounded-full bg-white border border-lavender-200 text-lavender-800 text-xs font-bold">توصيل لجميع 69 ولاية في الجزائر 🇩🇿 • للمنزل أو المكتب</span>
+    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-snug">إيميلي... أكثر من مكتبة،<br class="hidden sm:inline"> كتب مختارة وتفاصيل دافئة</h2>
+    <p class="max-w-2xl mx-auto text-lavender-900 leading-relaxed">مساحة هادئة لعشاق الكلمة، نختار فيها الكتب بعناية، ونُغلّفها بشغف لتصل إليك كأنها رسالة دافئة صُنعت لأجلك وحدك.</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-3">
+      <a href="https://wa.me/213556385792" target="_blank" rel="noopener" class="btn bg-emerald-600 text-white text-base">🪶 تواصل عبر الواتساب</a>
+      <a href="#books-section" class="btn bg-lavender-700 text-white">تصفّح الكتب المتوفرة</a>
+      <a href="https://instagram.com/em.ily.library" target="_blank" rel="noopener" class="btn bg-white border border-lavender-300">إنستغرام</a>
     </div>
   </div>
+</section>
 
-  <!-- تذييل الصفحة -->
-  <footer class="bg-[#1e1915] text-[#d6c5a3] text-center py-5 px-4 text-xs border-t border-[#a67c37]/40 mt-10">
-    <p class="font-calligraphy text-base text-[#f7f2e7] mb-1">قلم ومحبرة لأدوات الخط العربي — بإشراف يوسف هاوي الخط العربي</p>
-    <p>الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية) • الطلبات ترسل مباشرة عبر واتساب</p>
-  </footer>
+<div class="max-w-5xl mx-auto px-4 pt-8 space-y-4">
+  <input id="search" type="search" oninput="filterBooks()" placeholder="🔍 ابحث باسم الكتاب أو المؤلف..." aria-label="بحث" class="field !rounded-full !py-3.5">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="card p-4 text-center"><div class="text-2xl">📍</div><p class="font-extrabold text-lg">69</p><p class="text-xs text-lavender-700">ولاية</p></div><div class="card p-4 text-center"><div class="text-2xl">🚚</div><p class="font-extrabold text-lg">منزل / مكتب</p><p class="text-xs text-lavender-700">خيارات التوصيل</p></div><div class="card p-4 text-center"><div class="text-2xl">🎀</div><p class="font-extrabold text-lg">تغليف دافئ</p><p class="text-xs text-lavender-700">لكل طلب</p></div><div class="card p-4 text-center"><div class="text-2xl">💌</div><p class="font-extrabold text-lg">بطاقة وفاصل</p><p class="text-xs text-lavender-700">مع طلبك</p></div></div>
+</div>
+<section id="cats-section" class="max-w-5xl mx-auto px-4 pt-10">
+  <h3 class="title mb-4">الأقسام</h3>
+  <div id="cat-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+</section>
+<section id="map-section" class="max-w-5xl mx-auto px-4 py-10">
+  <div class="text-center mb-6"><span class="kicker">تجوّل داخل المكتبة</span><h3 class="title">خريطة أركان المكتبة</h3></div>
+  <div id="map-grid" class="grid sm:grid-cols-3 gap-4"></div>
+</section>
 
-  <script>
-    const WHATSAPP_NUMBER = "213794767153";
-    const THEME_STORAGE_KEY = "qalam_mihhbarra_theme";
-
-    const WILAYAS_69 = [
-      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
-      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
-      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
-      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
-      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
-      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
-      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
-      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
-      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
-      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
-      "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
-      "56 - جانت", "57 - المغير", "58 - المنيعة",
-      "59 - أفلو", "60 - بريكة", "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة",
-      "64 - قصر الشلالة", "65 - عين وسارة", "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة",
-      "69 - الأبيض سيدي الشيخ"
-    ];
-
-    function makeProductImage(title, subtitle, accentColor, kind) {
-      let illustration = "";
-      if (kind === "pens") {
-        illustration = `
-          <line x1="55" y1="120" x2="185" y2="42" stroke="#c89d54" stroke-width="11" stroke-linecap="round" />
-          <line x1="172" y1="50" x2="193" y2="37" stroke="#2a1f16" stroke-width="11" stroke-linecap="round" />
-          <line x1="75" y1="134" x2="215" y2="62" stroke="#9d6f2b" stroke-width="9" stroke-linecap="round" />
-          <line x1="204" y1="68" x2="224" y2="57" stroke="#2a1f16" stroke-width="9" stroke-linecap="round" />
-        `;
-      } else if (kind === "ink") {
-        illustration = `
-          <rect x="115" y="42" width="30" height="12" rx="3" fill="#c89d54" />
-          <path d="M98 58 C98 54, 102 54, 106 54 H154 C158 54, 162 54, 162 58 L168 118 C169 125, 164 130, 157 130 H103 C96 130, 91 125, 92 118 Z" fill="${accentColor}" stroke="#c89d54" stroke-width="2.5" />
-          <rect x="101" y="84" width="58" height="36" rx="6" fill="#14100d" fill-opacity="0.35" />
-          <line x1="108" y1="66" x2="105" y2="116" stroke="#fffdf8" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
-        `;
-      } else if (kind === "paper") {
-        illustration = `
-          <rect x="78" y="42" width="104" height="74" rx="6" fill="#fffdf8" stroke="#c89d54" stroke-width="2.5" />
-          <rect x="86" y="34" width="104" height="74" rx="6" fill="#f5ecd8" stroke="#a67c37" stroke-width="2" />
-          <path d="M104 72 C122 58, 146 84, 168 62" stroke="#6b2420" stroke-width="2.5" fill="none" stroke-linecap="round" />
-          <line x1="104" y1="86" x2="158" y2="86" stroke="#c89d54" stroke-width="1.5" stroke-dasharray="4 3" />
-        `;
-      } else {
-        illustration = `
-          <rect x="64" y="38" width="132" height="86" rx="12" fill="#231c16" stroke="#c89d54" stroke-width="2.5" />
-          <circle cx="104" cy="81" r="20" fill="${accentColor}" fill-opacity="0.28" stroke="#c89d54" stroke-width="2" />
-          <line x1="136" y1="102" x2="178" y2="54" stroke="#e3be7d" stroke-width="8" stroke-linecap="round" />
-          <circle cx="104" cy="81" r="7" fill="#c89d54" />
-        `;
-      }
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" class="w-full h-44 object-cover">
-          <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#282019" />
-              <stop offset="100%" stop-color="#17120e" />
-            </linearGradient>
-          </defs>
-          <rect width="260" height="155" fill="url(#bgGrad)" />
-          <circle cx="130" cy="76" r="52" fill="${accentColor}" fill-opacity="0.14" />
-          ${illustration}
-          <rect x="0" y="124" width="260" height="31" fill="#120e0b" fill-opacity="0.72" />
-          <text x="130" y="143" text-anchor="middle" fill="#f3e5c8" font-family="Tajawal, sans-serif" font-size="12" font-weight="700">${subtitle}</text>
-        </svg>
-      `;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
-    }
-
-    const PRODUCTS = [
-      ...[
-        "إطار أزرق ملكي ذهبي", "زخرفة زرقاء فضية", "زخرفة زرقاء ذهبية", "أركان ذهبية بسيطة", "زخرفة حمراء",
-        "زخرفة ذهبية وزرقاء بخط فيروزي", "زخرفة خضراء", "قباب زرقاء ملكية", "زخرفة زرقاء بخط فيروزي", "دانتيل ذهبي بني"
-      ].map((type, i) => ({
-        id: 101 + i,
-        name: `ورق مزخرف تركي A4 (${type})`,
-        category: "ورق وكراسات",
-        price: 200,
-        badge: "ورق مزخرف",
-        image: `paper${i + 1}.jpg`,
-        description: "ورق تركي مزخرف بمقاس A4، مناسب للوحات الخط والإهداءات."
-      }))
-    ];
-
-    let selectedCategory = "الكل";
-    let slide = 0;
-    let cart = [];
-
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.documentElement.classList.toggle("dark", isDark);
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
-
-      const icon = document.getElementById("theme-icon");
-      const label = document.getElementById("theme-label");
-      const knob = document.getElementById("theme-knob");
-
-      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-      if (label) label.textContent = isDark ? "نهاري" : "ليلي";
-      if (knob) {
-        knob.classList.toggle("translate-x-4", isDark);
-        knob.classList.toggle("translate-x-0", !isDark);
-      }
-    }
-
-    function toggleTheme() {
-      const currentlyDark = document.documentElement.classList.contains("dark");
-      applyTheme(currentlyDark ? "light" : "dark");
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
-      } else {
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        applyTheme(prefersDark ? "dark" : "light");
-      }
-    }
-
-    function dismissSplash() {
-      const splash = document.getElementById("splash-screen");
-      if (!splash) return;
-      splash.classList.add("opacity-0", "pointer-events-none");
-      setTimeout(() => {
-        splash.classList.add("hidden");
-      }, 450);
-    }
-
-    function openSplash() {
-      const splash = document.getElementById("splash-screen");
-      if (!splash) return;
-      splash.classList.remove("hidden", "opacity-0", "pointer-events-none");
-    }
-
-    function populateWilayas() {
-      const select = document.getElementById("customer-wilaya");
-      WILAYAS_69.forEach((wilaya) => {
-        const option = document.createElement("option");
-        option.value = wilaya;
-        option.textContent = wilaya;
-        select.appendChild(option);
-      });
-    }
-
-    function switchTab(tab) {
-      const storeEl = document.getElementById("tab-store");
-      const guideEl = document.getElementById("tab-guide");
-      const navStore = document.getElementById("nav-store");
-      const navGuide = document.getElementById("nav-guide");
-
-      if (tab === "store") {
-        storeEl.classList.remove("hidden");
-        guideEl.classList.add("hidden");
-        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
-        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
-      } else {
-        storeEl.classList.add("hidden");
-        guideEl.classList.remove("hidden");
-        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
-        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
-      }
-    }
-
-    function setCategory(cat) {
-      selectedCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach((btn) => {
-        if (btn.dataset.cat === cat) {
-          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white";
-        } else {
-          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90";
-        }
-      });
-      renderProducts();
-    }
-
-    function formatDZD(amount) {
-      return `${Number(amount).toLocaleString("en-US")} د.ج`;
-    }
-
-    function renderProducts() {
-      const total = PRODUCTS.length;
-      slide = (slide + total) % total;
-      const p = PRODUCTS[slide];
-      const grid = document.getElementById("products-grid");
-      grid.innerHTML = `
-        <article class="theme-surface border overflow-hidden col-span-full w-full max-w-2xl mx-auto">
-          <img id="slide-img" src="${p.image}" alt="${p.name}" class="w-full object-cover" style="aspect-ratio:2/1" />
-          <div class="p-5 text-center">
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <button type="button" onclick="goSlide(slide - 1)" aria-label="اللون السابق" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">›</button>
-              <span class="text-sm theme-muted">اللون ${slide + 1} من ${total}</span>
-              <button type="button" onclick="goSlide(slide + 1)" aria-label="اللون التالي" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">‹</button>
-            </div>
-            <h3 class="text-lg font-bold mb-1">${p.name}</h3>
-            <p class="text-xl font-extrabold mb-4">${formatDZD(p.price)}</p>
-            <div class="flex flex-wrap justify-center gap-2 mb-4">
-              ${PRODUCTS.map((x, i) => `
-                <button type="button" onclick="goSlide(${i})" aria-label="${x.name}" class="border-2 rounded overflow-hidden" style="width:56px;height:36px;border-color:${i === slide ? "var(--gold)" : "transparent"}">
-                  <span style="display:block;width:100%;height:100%;background:url('${x.image}') 65% 25% / 220%"></span>
-                </button>`).join("")}
-            </div>
-            <button type="button" onclick="addToCart(${p.id})" class="w-full py-3 text-sm font-bold gold-btn">+ أضف هذا اللون للسلة</button>
-          </div>
-        </article>`;
-
-      // التقليب بالسحب بالإصبع
-      const img = document.getElementById("slide-img");
-      let startX = 0;
-      img.ontouchstart = (e) => { startX = e.touches[0].clientX; };
-      img.ontouchend = (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) goSlide(slide + (dx > 0 ? 1 : -1));
-      };
-    }
-
-    function goSlide(i) {
-      slide = i;
-      renderProducts();
-    }
-
-    function addToCart(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
-
-      const existing = cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...product, qty: 1 });
-      }
-      updateCartUI();
-      toggleCart(true);
-    }
-
-    function changeQty(productId, delta) {
-      const idx = cart.findIndex((item) => item.id === productId);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const countEl = document.getElementById("cart-count");
-      const itemsEl = document.getElementById("cart-items");
-      const totalEl = document.getElementById("cart-total");
-
-      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      countEl.textContent = totalCount;
-      totalEl.textContent = formatDZD(totalPrice);
-
-      if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="text-center py-12 text-sm theme-muted">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
-        return;
-      }
-
-      itemsEl.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="theme-surface rounded-xl border p-3 flex items-center justify-between gap-2">
-            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border heritage-border shrink-0" />
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold truncate">${item.name}</p>
-              <p class="text-xs text-[#c89d54] font-bold mt-0.5">${formatDZD(item.price * item.qty)}</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg theme-parchment-chip border font-bold text-sm">-</button>
-              <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
-              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg theme-parchment-chip border font-bold text-sm">+</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById("cart-drawer");
-      if (open) {
-        drawer.classList.remove("hidden");
-        drawer.classList.add("flex");
-      } else {
-        drawer.classList.add("hidden");
-        drawer.classList.remove("flex");
-      }
-    }
-
-    function submitOrderToWhatsApp(e) {
-      e.preventDefault();
-      if (cart.length === 0) {
-        alert("يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.");
-        return;
-      }
-
-      const name = document.getElementById("customer-name").value.trim();
-      const phone = document.getElementById("customer-phone").value.trim();
-      const wilaya = document.getElementById("customer-wilaya").value.trim();
-      const address = document.getElementById("customer-address").value.trim();
-      const notes = document.getElementById("customer-notes").value.trim();
-
-      const lines = cart.map(
-        (item, index) => `${index + 1}. ${item.name} — الكمية: ${item.qty} — السعر: ${formatDZD(item.price * item.qty)}`
-      );
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      const message = [
-        "*طلب جديد — قلم ومحبرة لأدوات الخط العربي*",
-        "----------------------------------------",
-        `*الزبون:* ${name}`,
-        `*الهاتف:* ${phone}`,
-        `*الولاية:* ${wilaya}`,
-        `*العنوان / المكتب:* ${address}`,
-        notes ? `*ملاحظات:* ${notes}` : null,
-        "----------------------------------------",
-        "*المنتجات المطلوبة:*",
-        ...lines,
-        "----------------------------------------",
-        `*المجموع (دون احتساب التوصيل):* ${formatDZD(totalPrice)}`
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    }
-
-    initTheme();
-    populateWilayas();
-    renderProducts();
-    updateCartUI();
-  </script>
-  <!-- ===== الإضافة الفاخرة: الصق هذا الملف كاملاً قبل </body> مباشرة ===== -->
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
-<style>
-  h1.font-calligraphy, h2.font-calligraphy, h3.font-calligraphy { font-family: 'Aref Ruqaa', 'Amiri', serif !important; }
-
-  /* الواجهة: حبر عميق وإطار مذهّب */
-  header + section {
-    position: relative;
-    background: radial-gradient(ellipse at 50% 0%, #4a2a1d 0%, #1b1410 55%, #0f0b09 100%) !important;
-  }
-  header + section > div { position: relative; padding-top: 5rem; padding-bottom: 5rem; }
-  header + section::before {
-    content: ""; position: absolute; inset: 14px; pointer-events: none;
-    border: 1px solid rgba(227,190,125,.55);
-    outline: 1px solid rgba(227,190,125,.22); outline-offset: 5px;
-  }
-  header + section h2 { font-size: clamp(2rem, 5.5vw, 3.8rem) !important; line-height: 1.6 !important; color: #f0d9a8 !important; }
-  .lux-cta { margin-top: 1.75rem; padding: .8rem 2.5rem; border-radius: 999px; font-weight: 800; }
-
-  /* بطاقات المنتجات: إطار مزدوج */
-  #products-grid article {
-    position: relative; border-radius: 6px; padding: 8px;
-    border: 1px solid var(--gold);
-    transition: box-shadow .25s ease;
-  }
-  #products-grid article::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--border-gold); pointer-events: none; }
-  #products-grid article:hover { box-shadow: 0 16px 36px rgba(80,52,18,.28); }
-  #products-grid article img { cursor: pointer; }
-  #products-grid article button { position: relative; z-index: 1; border-radius: 999px; }
-
-  button:focus-visible, img:focus-visible { outline: 2px solid #e3be7d; outline-offset: 2px; }
-
-  #lux-toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: #1e1915; color: #f3e5c8; border: 1px solid #c89d54; border-radius: 999px;
-    padding: .7rem 1.4rem; font-weight: 700; font-size: .9rem; z-index: 60;
-    opacity: 0; pointer-events: none; transition: opacity .25s ease; white-space: nowrap;
-  }
-  #lux-toast.show { opacity: 1; }
-
-  #lux-wa {
-    position: fixed; bottom: 84px; left: 18px; z-index: 35;
-    background: #1e5c43; color: #fff; border: 1px solid #c89d54; border-radius: 999px;
-    padding: .75rem 1.2rem; font-weight: 800; font-size: .9rem; box-shadow: 0 8px 22px rgba(0,0,0,.35);
-  }
-
-  #lux-dialog {
-    width: min(92vw, 440px); padding: 0; border-radius: 8px;
-    background: var(--surface); color: var(--ink); border: 2px solid var(--gold);
-  }
-  #lux-dialog::backdrop { background: rgba(10,7,5,.75); }
-  #lux-dialog img { width: 100%; }
-  #lux-dialog .body { padding: 1.25rem; line-height: 1.9; }
-  #lux-dialog h3 { font-size: 1.35rem; font-weight: 700; }
-  #lux-dialog button { width: 100%; padding: .7rem; margin-top: .6rem; border-radius: 999px; font-weight: 700; }
-</style>
-
-<dialog id="lux-dialog" aria-labelledby="lux-name">
-  <img id="lux-img" alt="" />
-  <div class="body">
-    <h3 id="lux-name"></h3>
-    <p id="lux-desc" class="theme-muted"></p>
-    <p id="lux-price" style="font-weight:800"></p>
-    <button type="button" id="lux-add" class="gold-btn">أضف للسلة</button>
-    <button type="button" onclick="this.closest('dialog').close()">إغلاق</button>
+<section id="books-section" class="max-w-5xl mx-auto px-4 py-10">
+  <span class="kicker">اختيارات مكتبة إيميلي</span><h3 class="title">الكتب المتوفرة</h3>
+  <p class="text-xs text-lavender-800 mb-8">أضف الكتب إلى السلة ثم أكّد الطلبية عبر واتساب</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <article data-cats="الروايات" class="card flex flex-col">
+      <div class="relative aspect-[3/4] bg-lavender-100 overflow-hidden">
+        <img src="al-mutamarrid-x.jpg" alt="غلاف كتاب المُتَمَرِّد X" class="w-full h-full object-cover">
+        <span class="absolute top-3 right-6 z-10 px-3 py-1 rounded-full bg-plum text-white text-xs font-bold">متوفر الآن</span>
+      </div>
+      <div class="p-5 space-y-3">
+        <h4 class="font-serif text-xl font-bold">المُتَمَرِّد X</h4>
+        <p class="text-xs text-lavender-700">تأليف: عبد الحليم بدران</p>
+        <p class="text-xs">رحلة مشوّقة بين الظلال والأسئلة، تُقدَّم بتغليف مكتبة إيميلي الدافئ.</p>
+        <div class="pt-3 border-t border-lavender-100 flex items-center justify-between">
+          <span class="text-lg font-extrabold">1500 دج</span>
+          <button onclick="addToCart('المُتَمَرِّد X', 1500)" class="px-4 py-2 rounded-full bg-lavender-700 text-white text-xs font-bold">+ أضف إلى السلة</button>
+        </div>
+      </div>
+    </article>
   </div>
-</dialog>
-<div id="lux-toast" role="status"></div>
-<a id="lux-wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
+</section>
+
+<section id="bookmarks-section" class="max-w-5xl mx-auto px-4 py-10">
+  <span class="kicker">تفاصيل تُهدى وتُحفظ بين الصفحات</span><h3 class="title">القصاصات المزخرفة 🔖</h3>
+  <p class="text-xs text-lavender-800 mb-8">اضغط على الصورة لتكبيرها</p>
+  <div id="bm-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+</section>
+<div class="max-w-5xl mx-auto px-4 pb-6"><p id="no-result" class="hidden card p-6 text-center">هذا القسم أو العنوان غير متوفر حالياً. <a class="font-bold underline" href="https://wa.me/213556385792" target="_blank" rel="noopener">اطلبه منا عبر واتساب</a></p></div>
+<section id="offers-section" class="max-w-5xl mx-auto px-4 pb-10">
+  <h3 class="title mb-4">العروض</h3>
+  <p class="card p-6 text-center">لا توجد عروض حالياً. تابعنا على <a class="font-bold underline" href="https://instagram.com/em.ily.library" target="_blank" rel="noopener">إنستغرام</a> لتعرف جديدنا 🪻</p>
+</section>
+<section id="about-section" class="max-w-3xl mx-auto px-4 pb-10 text-center">
+  <h3 class="title mb-3">من نحن</h3>
+  <p class="leading-loose">مكتبة إيميلي مساحة هادئة لعشاق الكلمة، نختار فيها الكتب بعناية، ونغلّفها بشغف.</p>
+</section>
+<section id="packaging-section" class="bg-lavender-100/60 border-y border-lavender-200 py-14 px-4">
+  <div class="max-w-5xl mx-auto text-center">
+    <span class="kicker">جهة تغليفنا 🎀</span><h3 class="title">نُغلّف الكتاب كما لو كان هدية لأنفسنا</h3>
+    <p class="text-sm mt-2 mb-8">في مكتبة إيميلي، يمرّ الكتاب بتفاصيل صغيرة تحفظ زواياه وتمنحك لحظة فتح دافئة.</p>
+    <div id="pack-grid" class="grid md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<section id="emily-corner-section" class="max-w-5xl mx-auto px-4 py-14">
+  <span class="kicker">مساحة خاصة</span><h3 class="title">ركن إيميلي 🕯️</h3>
+  <p class="text-xs text-lavender-800 mb-8">تفاصيل من يوميات المكتبة وأجواء القراءة الهادئة</p>
+  <div id="corner-grid" class="grid md:grid-cols-3 gap-6"></div>
+</section>
+</main>
+
+<footer id="contact" class="bg-plum text-lavender-100 py-8 px-4 text-center space-y-2">
+  <p class="font-serif text-lg font-bold">مكتبة إيميلي</p>
+  <p class="text-xs">كتب مختارة وتفاصيل دافئة • توصيل لـ 69 ولاية في الجزائر</p>
+  <p class="text-xs"><a href="https://wa.me/213556385792" target="_blank" rel="noopener">واتساب: 0556 38 57 92</a> • <a href="https://instagram.com/em.ily.library" target="_blank" rel="noopener" dir="ltr">@em.ily.library</a></p>
+</footer>
+
+<div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+  <div onclick="toggleCart()" class="absolute inset-0 bg-plum/50"></div>
+  <div class="relative mr-auto h-full w-full max-w-md bg-white p-6 overflow-y-auto space-y-3">
+    <div class="flex justify-between pb-3 border-b border-lavender-200"><h3 class="font-serif text-xl font-bold">🛍️ سلة الطلبيات</h3><button onclick="toggleCart()" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-lavender-100">✕</button></div>
+    <div id="cart-items" class="space-y-3"></div>
+    <h4 class="font-bold text-sm pt-3 border-t border-lavender-200">معلومات التوصيل:</h4>
+    <input id="customer-name" placeholder="الاسم الكامل" class="field">
+    <input id="customer-phone" type="tel" placeholder="رقم الهاتف" class="field">
+    <select id="customer-wilaya" class="field"><option value="">اختر الولاية...</option></select>
+    <select id="delivery-type" class="field"><option value="توصيل إلى المنزل">توصيل إلى المنزل</option><option value="توصيل إلى مكتب البريد/الشركة (Stop-Desk)">توصيل إلى المكتب (Stop-Desk)</option></select>
+    <div class="flex justify-between font-bold pt-3 border-t border-lavender-200"><span>المجموع (دون التوصيل):</span><span id="cart-total">0 دج</span></div>
+    <button onclick="confirmOrderWhatsApp()" class="btn w-full bg-emerald-600 text-white">تأكيد الطلبية عبر واتساب ✅</button>
+    <button onclick="copyAndOrderInstagram()" class="btn w-full bg-lavender-100">أو نسخ الطلب للطلب عبر إنستغرام 📩</button>
+    <p id="order-feedback" class="hidden text-xs text-center text-emerald-700 font-bold"></p>
+  </div>
+</div>
 
 <script>
+const $id = (i) => document.getElementById(i);
+
+[['books','📚','1. ركن الإصدارات','الكتب المتوفرة حالياً وإضافتها إلى السلة.'],
+ ['packaging','🎀','2. جهة تغليفنا','تفاصيل التغليف الدافئ وحماية الكتاب أثناء التوصيل.'],
+ ['emily-corner','🕯️','3. ركن إيميلي','أجواء القراءة ولمسات المكتبة الهادئة.']]
+.forEach(([id,i,t,d]) => $id('map-grid').innerHTML += `<a href="#${id}-section" class="card p-5"><div class="text-2xl mb-3">${i}</div><h4 class="font-bold">${t}</h4><p class="text-xs text-lavender-800 mt-1">${d}</p><span class="block mt-4 text-xs font-bold text-lavender-700">انتقل للركن ←</span></a>`);
+
+[['📜','لفّ ورقي هادئ','نلفّ كل نسخة بعناية بلمسة لافندر هادئة تحمي الغلاف وتُضفي طابعاً دافئاً.'],
+ ['💌','بطاقة وفاصل كتاب','نرفق مع الطلب فاصل قراءة لطيفاً وبطاقة دافئة تزيد من متعة القراءة.'],
+ ['🛡️','حماية محكمة للشحن','تغليف خارجي متين يحمي الكتاب طوال رحلة التوصيل إلى 69 ولاية في الجزائر.']]
+.forEach(([i,t,d]) => $id('pack-grid').innerHTML += `<div class="card p-6 space-y-3 text-right"><div class="text-2xl">${i}</div><h4 class="font-bold text-lg">${t}</h4><p class="text-sm">${d}</p></div>`);
+
+[['🪻','زاوية اللافندر والهدوء','طقوس اختيار الكتب','ننتقي العناوين التي تترك أثراً حقيقياً قبل أن نضيفها إلى رفوفنا.'],
+ ['☕','رفقة فنجان وصفحة','تفاصيل دافئة','لحظة سكينة هادئة تجمع بين دفء الكلمة وجمال التفاصيل.'],
+ ['📦','طاولة التجهيز اليومية','من مكتبتنا إلى باب بيتك','كل طلب يُجهّز يدوياً بحب واهتمام ليصلك بأبهى صورة.']]
+.forEach(([i,c,t,d]) => $id('corner-grid').innerHTML += `<div class="card"><div class="h-44 bg-gradient-to-br from-lavender-200 to-white flex flex-col items-center justify-center"><span class="text-4xl mb-2">${i}</span><p class="font-serif font-bold">${c}</p></div><div class="p-5"><h4 class="font-bold text-sm">${t}</h4><p class="text-xs mt-1">${d}</p></div></div>`);
+
+'أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة,أفلو,بريكة,القنطرة,بئر العاتر,العريشة,قصر الشلالة,عين وسارة,مسعد,قصر البخاري,بوسعادة,الأبيض سيدي الشيخ'
+.split(',').forEach((w,i) => $id('customer-wilaya').add(new Option(`${String(i+1).padStart(2,'0')} - ${w}`)));
+
+const welcome = "أهلاً بك في مكتبة إيميلي... حيث تُختار الكتب بشغف، وتُغلّف بتفاصيل دافئة تليق بك.";
+let n = 0;
+function type() {
+  if (n < welcome.length) { $id('typing-text').textContent += welcome[n++]; setTimeout(type, 95); }
+  else $id('enter-store-btn').classList.remove('hidden');
+}
+function closeSplash() {
+  $id('splash-screen').style.opacity = '0';
+  setTimeout(() => $id('splash-screen').style.display = 'none', 650);
+}
+
+let cart = [];
+const total = () => cart.reduce((s,i) => s + i.price * i.qty, 0);
+function toggleCart() { $id('cart-drawer').classList.toggle('hidden'); }
+function addToCart(title, price) {
+  const item = cart.find(i => i.title === title);
+  item ? item.qty++ : cart.push({title, price, qty: 1});
+  renderCart();
+  $id('cart-drawer').classList.remove('hidden');
+}
+function changeQty(x, d) {
+  cart[x].qty += d;
+  if (cart[x].qty <= 0) cart.splice(x, 1);
+  renderCart();
+}
+function renderCart() {
+  $id('cart-count').textContent = cart.reduce((s,i) => s + i.qty, 0);
+  $id('cart-total').textContent = total() + ' دج';
+  $id('cart-items').innerHTML = cart.map((i,x) => `<div class="flex justify-between items-center p-3 rounded-2xl bg-lavender-50 border border-lavender-200"><div><p class="font-bold text-sm">${i.title}</p><p class="text-xs">${i.price} دج × ${i.qty}</p></div><div class="flex gap-2 items-center"><button onclick="changeQty(${x},-1)" class="w-7 h-7 rounded-full border border-lavender-300">-</button><span>${i.qty}</span><button onclick="changeQty(${x},1)" class="w-7 h-7 rounded-full bg-lavender-700 text-white">+</button></div></div>`).join('') || '<p class="text-sm text-center py-8">السلة فارغة حالياً.</p>';
+}
+function buildOrderMessage() {
+  const books = cart.map((i,x) => `${x+1}. ${i.title} (الكمية: ${i.qty}) = ${i.price*i.qty} دج`).join('\n');
+  return `السلام عليكم مكتبة إيميلي 🌿
+أرغب في تأكيد طلبيتي التالية:
+
+📚 *الكتب المطلوبة:*
+${books}
+
+💰 *المجموع:* ${total()} دج (دون رسوم التوصيل)
+
+📋 *معلومات الزبون:*
+• الاسم: ${$id('customer-name').value.trim() || 'غير محدد'}
+• الهاتف: ${$id('customer-phone').value.trim() || 'غير محدد'}
+• الولاية: ${$id('customer-wilaya').value || 'غير محددة'}
+• نوع التوصيل: ${$id('delivery-type').value}`;
+}
+function say(text) { $id('order-feedback').textContent = text; $id('order-feedback').classList.remove('hidden'); }
+function confirmOrderWhatsApp() {
+  if (!cart.length) return alert('يرجى إضافة كتاب واحد على الأقل إلى السلة قبل تأكيد الطلبية.');
+  if (['customer-name','customer-phone','customer-wilaya'].some(i => !$id(i).value.trim()))
+    return alert('يرجى ملء الاسم، رقم الهاتف، واختيار الولاية لتأكيد الطلبية.');
+  say('جاري تحويلك إلى واتساب لتأكيد الطلبية...');
+  window.open(`https://wa.me/213556385792?text=${encodeURIComponent(buildOrderMessage())}`, '_blank');
+}
+function copyAndOrderInstagram() {
+  if (!cart.length) return alert('يرجى إضافة كتاب إلى السلة أولاً.');
+  const open = () => window.open('https://instagram.com/em.ily.library', '_blank');
+  navigator.clipboard.writeText(buildOrderMessage().replace(/\*/g,'')).then(() => {
+    say('تم نسخ تفاصيل طلبيتك! الصقها الآن في رسالة @em.ily.library');
+    setTimeout(open, 900);
+  }).catch(open);
+}
+/* أسعار القصاصات: ضع الرقم مكان null (مثال: 250). وإن بقيت null يظهر زر «اسأل عن السعر» */
+const BM_PRICE = { '21×6': null, '20×5.3': null };
+const BOOKMARKS = [
+  ['01-royal-blue-silver','الأزرق الملكي الفضي','21×6'],
+  ['02-crimson-gold','القرمزي الذهبي','21×6'],
+  ['03-royal-blue-gold','الأزرق الملكي الذهبي','21×6'],
+  ['04-crimson-blossom','الورد القرمزي','21×6'],
+  ['05-emerald-gold','الأخضر الزمردي الذهبي','21×6'],
+  ['06-turquoise-gold','الفيروزي الذهبي','21×6'],
+  ['07-green-blossom','الورد الأخضر','21×6'],
+  ['08-lapis-ivory','اللازورد العاجي','21×6'],
+  ['09-lapis-on-gold','اللازورد على الذهب','21×6'],
+  ['10-emerald-on-gold','الزمرد على الذهب','21×6'],
+  ['11-blue-turquoise-gold','الأزرق الملكي والفيروزي الذهبي','20×5.3']
+];
+BOOKMARKS.forEach(([file, name, size]) => {
+  const price = BM_PRICE[size];
+  const ask = 'https://wa.me/213556385792?text=' + encodeURIComponent('السلام عليكم مكتبة إيميلي 🌿\nأرغب في الاستفسار عن سعر القصاصة: ' + name);
+  const action = price
+    ? `<button onclick="addToCart('قصاصة ${name}', ${price})" class="px-3 py-2 rounded-full bg-lavender-700 text-white text-xs font-bold">+ أضف</button>`
+    : `<a href="${ask}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">اسأل عن السعر</a>`;
+  $id('bm-grid').insertAdjacentHTML('beforeend', `<article data-cats="قصاصات مزخرفة" class="card flex flex-col">
+    <div class="relative aspect-[9/16] bg-lavender-100 overflow-hidden cursor-zoom-in"><img src="bookmarks/bookmark-${file}.jpg" alt="قصاصة ${name}" loading="lazy" class="w-full h-full object-cover"></div>
+    <div class="p-3 sm:p-4 space-y-2">
+      <h4 class="font-serif font-bold text-base sm:text-lg leading-snug">${name}</h4>
+      <p class="text-xs text-lavender-700">المقاس: ${size.replace('×',' × ')} سم</p>
+      <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-sm">${price ? price + ' دج' : ''}</span>${action}</div>
+    </div></article>`);
+});
+let category = '';
+function filterBooks() {
+  const q = $id('search').value.trim();
+  let shown = 0;
+  document.querySelectorAll('article[data-cats]').forEach(a => {
+    const ok = (!category || a.dataset.cats.split('،').includes(category)) && a.textContent.replace(/[\u064B-\u0652]/g,'').includes(q.replace(/[\u064B-\u0652]/g,''));
+    a.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  $id('no-result').classList.toggle('hidden', shown > 0);
+  ['books-section','bookmarks-section'].forEach(id => $id(id).classList.toggle('hidden', !$id(id).querySelector('article:not(.hidden)')));
+}
+function goSearch() { $id('search').scrollIntoView({block:'center'}); $id('search').focus({preventScroll:true}); }
+[['📖','الروايات'],['🕌','الكتب الإسلامية'],['🔖','قصاصات مزخرفة'],['<svg viewBox="0 0 64 56" class="w-16 h-14 mx-auto" role="img" aria-label="كوب فوق سجادة صغيرة"><path d="M8 38H56L62 50H2Z" fill="#a872d5"/><path d="M11 41H53M7 47H57" stroke="#fbf8fd" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M3 50v5M10 50v5M17 50v5M24 50v5M31 50v5M38 50v5M45 50v5M52 50v5M60 50v5" stroke="#743ca3" stroke-width="2"/><path d="M19 18H43V34Q43 43 31 43Q19 43 19 34Z" fill="#fff" stroke="#341a4a" stroke-width="2.5"/><path d="M43 22q9 0 8 7t-9 6" fill="none" stroke="#341a4a" stroke-width="2.5"/><path d="M26 13q-4-4 0-9M35 13q-4-4 0-9" fill="none" stroke="#8d50bf" stroke-width="2" stroke-linecap="round"/></svg>','سجاد الأكواب']].forEach(([icon,name]) => {
+  const b = document.createElement('button');
+  b.className = 'card p-3 text-center text-sm font-bold';
+  b.innerHTML = `<span class="block text-3xl mb-2">${icon}</span>${name}`;
+  b.onclick = () => {
+    category = category === name ? '' : name;
+    [...$id('cat-grid').children].forEach(c => c.classList.toggle('!bg-lavender-200', c === b && category !== ''));
+    filterBooks();
+    (document.querySelector('article[data-cats]:not(.hidden)')?.closest('section') || $id('books-section')).scrollIntoView();
+  };
+  $id('cat-grid').appendChild(b);
+});
+renderCart();
+setTimeout(type, 400);
+</script>
+<script>
+/* لمسات مكتبة إيميلي — ضعه قبل </body> وبعد السكربت الأصلي */
 (() => {
-  const CART_KEY = "qalam_cart";
-  const $ = (id) => document.getElementById(id);
+  const $ = (s) => document.querySelector(s);
+  const CART_KEY = 'emily-cart';
 
-  $("lux-wa").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، لدي استفسار عن أدوات الخط العربي.")}`;
+  const css = document.createElement('style');
+  css.textContent = `
+    :focus-visible { outline: 3px solid #a872d5; outline-offset: 2px; }
+    section[id] { scroll-margin-top: 80px; }
 
-  // زر في الواجهة ينقل الزبون إلى المنتجات
-  const cta = document.createElement("button");
-  cta.type = "button";
-  cta.className = "lux-cta gold-btn";
-  cta.textContent = "تسوّق الأدوات";
-  cta.onclick = () => { switchTab("store"); $("tab-store").scrollIntoView({ behavior: "smooth" }); };
-  document.querySelector("header + section > div").appendChild(cta);
+    /* فاصل الكتاب: يطول كلما تقدمت في الصفحة */
+    #em-ribbon { position: fixed; left: 8px; z-index: 30; width: 12px; height: 34px;
+      pointer-events: none; background: linear-gradient(90deg, #743ca3, #a872d5, #743ca3);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%); }
 
-  // إشعار أنيق بدل فتح السلة عند كل إضافة
+    /* غلاف يبدو ككتاب حقيقي (التجليد على اليمين) */
+    #books-section article > div:first-child { cursor: zoom-in; }
+    #books-section article > div:first-child::after { content: ''; position: absolute;
+      inset: 0 0 0 auto; width: 18px; pointer-events: none;
+      background: linear-gradient(to left, rgba(0,0,0,.28), rgba(255,255,255,.35) 45%, transparent); }
+
+    #em-zoom { border: 0; padding: 0; background: transparent; max-width: 92vw; }
+    #em-zoom img { display: block; max-height: 85vh; max-width: 92vw; border-radius: 12px; }
+    #em-zoom::backdrop { background: rgba(52,26,74,.82); }
+
+    #em-toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 50%; z-index: 45; transform: translate(-50%, 160%); visibility: hidden;
+      display: flex; align-items: center; gap: 14px; width: max-content; max-width: 92vw;
+      padding: 12px 18px; border-radius: 999px; background: #341a4a; color: #fff;
+      font-size: 14px; transition: transform .3s, visibility .3s; }
+    #em-toast.show { transform: translate(-50%, 0); visibility: visible; }
+    #em-toast button { color: #dbc2f0; font-weight: 800; white-space: nowrap; }
+
+    #cart-count.bump { animation: em-bump .45s; }
+    @keyframes em-bump { 50% { transform: scale(1.5); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }`;
+  document.head.appendChild(css);
+
+  /* المقدمة تظهر مرة واحدة في كل زيارة */
+  try {
+    if (sessionStorage.getItem('emily-seen')) $('#splash-screen').style.display = 'none';
+  } catch (e) {}
+  const originalClose = window.closeSplash;
+  window.closeSplash = () => {
+    try { sessionStorage.setItem('emily-seen', '1'); } catch (e) {}
+    originalClose();
+  };
+
+  /* فاصل الكتاب */
+  const ribbon = document.createElement('div');
+  ribbon.id = 'em-ribbon';
+  document.body.appendChild(ribbon);
+  const moveRibbon = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    ribbon.style.top = $('header').offsetHeight + 'px';
+    ribbon.style.height = 34 + (max > 0 ? scrollY / max : 0) * 150 + 'px';
+  };
+  addEventListener('scroll', moveRibbon, { passive: true });
+  addEventListener('resize', moveRibbon);
+  moveRibbon();
+
+  /* تكبير غلاف الكتاب */
+  const zoom = document.createElement('dialog');
+  zoom.id = 'em-zoom';
+  zoom.innerHTML = '<img alt="">';
+  document.body.appendChild(zoom);
+  zoom.onclick = () => zoom.close();
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('article > div:first-child')?.querySelector('img');
+    if (!img) return;
+    zoom.firstChild.src = img.src;
+    zoom.firstChild.alt = img.alt;
+    zoom.showModal();
+  });
+
+  /* إشعار لطيف بدل فتح السلة مباشرة */
+  const toast = document.createElement('div');
+  toast.id = 'em-toast';
+  toast.setAttribute('role', 'status');
+  toast.innerHTML = '<span></span><button type="button">عرض السلة</button>';
+  document.body.appendChild(toast);
   let timer;
-  window.addToCart = (id) => {
-    const product = PRODUCTS.find((p) => p.id === id);
-    if (!product) return;
-    const existing = cart.find((i) => i.id === id);
-    if (existing) existing.qty += 1;
-    else cart.push({ ...product, qty: 1 });
-    updateCartUI();
-    $("lux-toast").textContent = "أُضيف المنتج إلى سلتك";
-    $("lux-toast").classList.add("show");
+  toast.querySelector('button').onclick = () => {
+    toast.classList.remove('show');
+    $('#cart-drawer').classList.remove('hidden');
+  };
+
+  const originalAdd = window.addToCart;
+  window.addToCart = (title, price) => {
+    originalAdd(title, price);
+    $('#cart-drawer').classList.add('hidden');
+    toast.querySelector('span').textContent = `أُضيف «${title}» إلى سلتك 🎀`;
+    toast.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(() => $("lux-toast").classList.remove("show"), 1800);
+    timer = setTimeout(() => toast.classList.remove('show'), 3500);
+    const count = $('#cart-count');
+    count.classList.remove('bump');
+    void count.offsetWidth;
+    count.classList.add('bump');
   };
 
-  // حفظ السلة حتى لا تضيع عند تحديث الصفحة
+  /* حفظ السلة حتى بعد تحديث الصفحة */
+  const originalRender = window.renderCart;
+  window.renderCart = () => {
+    originalRender();
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+  };
   try {
-    JSON.parse(localStorage.getItem(CART_KEY) || "[]").forEach(({ id, qty }) => {
-      const product = PRODUCTS.find((p) => p.id === id);
-      if (product && qty > 0) cart.push({ ...product, qty });
-    });
-  } catch (e) {}
-  const baseUpdate = updateCartUI;
-  window.updateCartUI = () => {
-    baseUpdate();
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, qty }) => ({ id, qty })))); } catch (e) {}
-  };
-
-  // نافذة تفاصيل المنتج عند الضغط على صورته
-  function openDetails(p) {
-    $("lux-img").src = p.image;
-    $("lux-img").alt = p.name;
-    $("lux-name").textContent = p.name;
-    $("lux-desc").textContent = p.description;
-    $("lux-price").textContent = formatDZD(p.price);
-    $("lux-add").onclick = () => { $("lux-dialog").close(); addToCart(p.id); };
-    $("lux-dialog").showModal();
-  }
-  const baseRender = renderProducts;
-  window.renderProducts = () => {
-    baseRender();
-    document.querySelectorAll("#products-grid article img").forEach((img) => {
-      const p = PRODUCTS.find((x) => x.name === img.alt);
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.onclick = () => openDetails(p);
-      img.onkeydown = (e) => { if (e.key === "Enter") openDetails(p); };
-    });
-  };
-
-  // شاشة الترحيب تظهر مرة واحدة في كل زيارة
-  try {
-    if (sessionStorage.getItem("qalam_seen")) $("splash-screen").classList.add("hidden", "opacity-0", "pointer-events-none");
-    sessionStorage.setItem("qalam_seen", "1");
+    const saved = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    cart.push(...saved.filter((i) => i.title && i.price > 0 && i.qty > 0));
+    renderCart();
   } catch (e) {}
 
-  renderProducts();
-  updateCartUI();
+  /* رسالة على بطاقة الإهداء */
+  $('#delivery-type').insertAdjacentHTML('afterend', `
+    <textarea id="gift-note" rows="2" maxlength="150" aria-label="رسالة على البطاقة"
+      placeholder="رسالة تودّ كتابتها على البطاقة (اختياري) 💌"
+      class="w-full px-3.5 py-2 rounded-xl border border-lavender-200 text-sm focus:outline-none focus:border-lavender-600"></textarea>`);
+  const originalMessage = window.buildOrderMessage;
+  window.buildOrderMessage = () => {
+    const note = $('#gift-note').value.trim();
+    return originalMessage() + (note ? `\n\n💌 *رسالة البطاقة:* ${note}` : '');
+  };
+
+  /* إغلاق السلة بزر Escape */
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') $('#cart-drawer').classList.add('hidden');
+  });
 })();
 </script>
 </body>
