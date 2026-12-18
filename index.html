@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --parchment: #f7f2e7;
@@ -16,22 +16,26 @@
       --surface-soft: #fdfbf7;
       --ink: #1e1915;
       --ink-muted: #53473c;
-      --border-gold: rgba(166, 124, 55, 0.35);
+      --border-gold: rgba(166, 124, 55, 0.38);
       --gold: #a67c37;
       --gold-light: #c89d54;
+      --royal-green: #0f3d2e;
+      --royal-green-bright: #175c45;
       --burgundy: #6b2420;
     }
 
     html.dark {
-      --parchment: #12100e;
-      --parchment-dark: #1c1815;
-      --surface: #1b1714;
-      --surface-soft: #241f1b;
+      --parchment: #0e1311;
+      --parchment-dark: #151d1a;
+      --surface: #141b18;
+      --surface-soft: #1b2420;
       --ink: #f5eee1;
       --ink-muted: #c9baa1;
-      --border-gold: rgba(200, 157, 84, 0.32);
+      --border-gold: rgba(200, 157, 84, 0.36);
       --gold: #c89d54;
       --gold-light: #e3be7d;
+      --royal-green: #144d3a;
+      --royal-green-bright: #1e6e53;
       --burgundy: #8f322c;
     }
 
@@ -44,6 +48,12 @@
 
     .font-calligraphy {
       font-family: 'Amiri', serif;
+    }
+
+    h1.font-calligraphy,
+    h2.font-calligraphy,
+    h3.font-calligraphy {
+      font-family: 'Aref Ruqaa', 'Amiri', serif !important;
     }
 
     .theme-surface {
@@ -73,28 +83,41 @@
     }
 
     .gold-btn {
-      background: linear-gradient(135deg, #b88a3e, #8c6424);
+      background: linear-gradient(135deg, #0f3d2e 0%, #175c45 55%, #8c6424 160%);
       color: #fffdf8;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      border: 1px solid rgba(227, 190, 125, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
     }
 
     .gold-btn:hover {
-      filter: brightness(1.07);
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 61, 46, 0.28);
+    }
+
+    .ig-btn {
+      background: linear-gradient(135deg, #121212 0%, #241914 55%, #8a3ab9 180%);
+      color: #fffdf8;
+      border: 1px solid rgba(227, 190, 125, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .ig-btn:hover {
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
-    /* حركات شاشة الترحيب: المحبرة ثم ارتفاع الريشة ثم اسم الصفحة والرسالة */
-    @keyframes inkwellPop {
-      0% { opacity: 0; transform: scale(0.82) translateY(12px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    .store-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2px solid #c89d54;
+      box-shadow: 0 0 0 2px rgba(15, 61, 46, 0.65);
+      background-color: #f7f2e7;
     }
 
-    @keyframes featherLift {
-      0% { opacity: 0; transform: translate(6px, 14px) rotate(12deg); }
-      45% { opacity: 1; }
-      100% { opacity: 1; transform: translate(0, -6px) rotate(-6deg); }
-    }
-
+    /* حركات شاشة الترحيب */
     @keyframes titleReveal {
       0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.04em; }
       100% { opacity: 1; transform: translateY(0); letter-spacing: 0; }
@@ -105,31 +128,169 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    .animate-inkwell {
-      animation: inkwellPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .animate-feather {
-      opacity: 0;
-      transform-origin: 50% 80%;
-      animation: featherLift 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
-    }
-
     .animate-brand-title {
       opacity: 0;
-      animation: titleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+      animation: titleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
     }
 
     .animate-welcome-msg {
       opacity: 0;
-      animation: subtitleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+      animation: subtitleReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+    }
+
+    /* الواجهة: أخضر ملكي وأسود وإطار مذهّب */
+    header + section {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, #144d3a 0%, #131816 58%, #0b0e0d 100%) !important;
+    }
+
+    header + section > div {
+      position: relative;
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    header + section::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border: 1px solid rgba(227, 190, 125, 0.55);
+      outline: 1px solid rgba(227, 190, 125, 0.22);
+      outline-offset: 5px;
+    }
+
+    header + section h2 {
+      font-size: clamp(2rem, 5.5vw, 3.6rem) !important;
+      line-height: 1.6 !important;
+      color: #f0d9a8 !important;
+    }
+
+    .lux-cta {
+      margin-top: 1.5rem;
+      padding: 0.8rem 2.5rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* بطاقات المنتجات: إطار مزدوج */
+    #products-grid article {
+      position: relative;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid var(--gold);
+      transition: box-shadow 0.25s ease;
+    }
+
+    #products-grid article::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid var(--border-gold);
+      pointer-events: none;
+      border-radius: 6px;
+    }
+
+    #products-grid article:hover {
+      box-shadow: 0 16px 36px rgba(15, 61, 46, 0.25);
+    }
+
+    #products-grid article img {
+      cursor: pointer;
+    }
+
+    #products-grid article button {
+      position: relative;
+      z-index: 1;
+      border-radius: 999px;
+    }
+
+    button:focus-visible,
+    img:focus-visible {
+      outline: 2px solid #e3be7d;
+      outline-offset: 2px;
+    }
+
+    #lux-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f3d2e;
+      color: #f7eedc;
+      border: 1px solid #c89d54;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    #lux-toast.show {
+      opacity: 1;
+    }
+
+    #lux-wa {
+      position: fixed;
+      bottom: 84px;
+      left: 18px;
+      z-index: 35;
+      background: #0f3d2e;
+      color: #fffdf8;
+      border: 1px solid #c89d54;
+      border-radius: 999px;
+      padding: 0.75rem 1.2rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    #lux-dialog {
+      width: min(92vw, 440px);
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+    }
+
+    #lux-dialog::backdrop {
+      background: rgba(10, 14, 12, 0.78);
+    }
+
+    #lux-dialog img {
+      width: 100%;
+    }
+
+    #lux-dialog .body {
+      padding: 1.25rem;
+      line-height: 1.9;
+    }
+
+    #lux-dialog h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    #lux-dialog button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- شاشة الترحيب المتحركة -->
-  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#17120e] via-[#221b15] to-[#14100d] text-[#f7f2e7] px-5 transition-opacity duration-500">
+  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#0e1c17] via-[#131715] to-[#0b0e0d] text-[#f7f2e7] px-5 transition-opacity duration-500">
     <button
       type="button"
       onclick="dismissSplash()"
@@ -139,37 +300,17 @@
     </button>
 
     <div class="max-w-lg w-full text-center flex flex-col items-center">
-      <!-- شعار محبرة وريشة ترفع من المحبرة -->
-      <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#2c2219]/90 border-2 border-[#c89d54]/60 shadow-2xl flex items-center justify-center mb-5 relative overflow-hidden">
-        <svg viewBox="0 0 180 180" class="w-32 h-32 sm:w-36 sm:h-36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار محبرة وريشة ترفع من المحبرة">
-          <!-- توهج خلفي خفيف -->
-          <circle cx="90" cy="96" r="56" fill="#a67c37" fill-opacity="0.12" />
-
-          <!-- الريشة التي ترتفع من المحبرة -->
-          <g class="animate-feather">
-            <path d="M92 104 C104 72, 124 42, 146 22 C142 46, 128 74, 104 98 Z" fill="#f7f2e7" stroke="#c89d54" stroke-width="2" />
-            <path d="M90 107 L142 26" stroke="#8c6424" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M106 84 L120 82 M114 70 L129 67 M122 56 L136 53" stroke="#d6c5a3" stroke-width="1.3" stroke-linecap="round" />
-            <!-- سن الريشة السفلي داخل فوهة المحبرة -->
-            <path d="M87 109 L94 103 L91 114 Z" fill="#c89d54" />
-          </g>
-
-          <!-- المحبرة -->
-          <g class="animate-inkwell">
-            <!-- عنق وفوهة المحبرة -->
-            <rect x="69" y="96" width="42" height="12" rx="4" fill="#3a2d22" stroke="#c89d54" stroke-width="2" />
-            <!-- جسم المحبرة الزجاجي/التراثي -->
-            <path d="M54 114 C54 109, 60 108, 66 108 L114 108 C120 108, 126 109, 126 114 L132 142 C133 148, 128 153, 122 153 L58 153 C52 153, 47 148, 48 142 Z" fill="#291f17" stroke="#c89d54" stroke-width="2.2" />
-            <!-- مستوى الحبر داخل المحبرة -->
-            <path d="M53 128 H127 L130 142 C131 146, 127 150, 122 150 H58 C53 150, 49 146, 50 142 Z" fill="#120e0b" />
-            <!-- لمعة زجاجية على المحبرة -->
-            <path d="M62 117 L59 143" stroke="#e3be7d" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-        </svg>
+      <!-- شعار المتجر كصورة بروفايل في شاشة الترحيب -->
+      <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#f7f2e7] border-2 border-[#c89d54] shadow-2xl flex items-center justify-center mb-5 overflow-hidden ring-4 ring-[#0f3d2e]/70">
+        <img
+          src="1000044859.png"
+          alt="شعار قلم ومحبرة"
+          class="w-full h-full object-cover"
+        />
       </div>
 
       <!-- اسم الصفحة -->
-      <h2 class="animate-brand-title text-4xl sm:text-5xl font-calligraphy font-bold text-[#f7f2e7] mb-2">
+      <h2 class="animate-brand-title text-4xl sm:text-5xl font-calligraphy font-bold text-[#f0d9a8] mb-2">
         قلم ومحبرة
       </h2>
 
@@ -179,7 +320,7 @@
           أهلاً بك في عالم الخط العربي وأدواته الأصيلة
         </p>
         <p class="text-xs sm:text-sm text-[#d6c5a3] max-w-md mx-auto leading-relaxed">
-          بإشراف الخطاط يوسف هاوي الخط العربي — اختر أدواتك، تصفح موسوعة الخطوط، وأرسل طلبك مباشرة عبر واتساب.
+          بإشراف الخطاط يوسف هاوي الخط العربي — اختر أدواتك، تصفح موسوعة الخطوط، وأرسل طلبك مباشرة عبر واتساب أو إنستغرام.
         </p>
         <button
           type="button"
@@ -193,19 +334,23 @@
   </div>
 
   <!-- الشريط العلوي -->
-  <header class="bg-[#1e1915] text-[#f7f2e7] border-b-2 border-[#a67c37] sticky top-0 z-30 shadow-md">
+  <header class="bg-[#111614] text-[#f7f2e7] border-b-2 border-[#c89d54] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button
           type="button"
           onclick="openSplash()"
-          title="إعادة عرض شاشة الترحيب"
-          class="w-11 h-11 rounded-full bg-[#a67c37]/20 hover:bg-[#a67c37]/35 border border-[#c89d54] flex items-center justify-center text-2xl font-calligraphy text-[#c89d54] transition"
+          title="شعار متجر قلم ومحبرة — اضغط لإعادة عرض الترحيب"
+          class="store-avatar overflow-hidden shrink-0 focus:outline-none"
         >
-          ق
+          <img
+            src="1000044859.png"
+            alt="بروفايل قلم ومحبرة"
+            class="w-full h-full object-cover"
+          />
         </button>
         <div>
-          <h1 class="text-xl sm:text-2xl font-calligraphy font-bold text-[#f7f2e7] leading-tight">
+          <h1 class="text-xl sm:text-2xl font-calligraphy font-bold text-[#f0d9a8] leading-tight">
             قلم ومحبرة لأدوات الخط العربي
           </h1>
           <p class="text-xs text-[#d6c5a3]">بإشراف: يوسف هاوي الخط العربي</p>
@@ -213,47 +358,47 @@
       </div>
 
       <nav class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-        <button onclick="switchTab('store')" id="nav-store" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white">
+        <button onclick="switchTab('store')" id="nav-store" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0f3d2e] text-[#fffdf8] border border-[#c89d54]/60">
           المتجر والأدوات
         </button>
-        <button onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40">
+        <button onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#1a221f] text-[#f7f2e7] hover:bg-[#232e2a] border border-[#c89d54]/35">
           ركن الخطاط والموسوعة
         </button>
 
-        <!-- زر وضعية الليل والنهار مثل الهاتف -->
+        <!-- زر وضعية الليل والنهار -->
         <button
           type="button"
           id="theme-toggle-btn"
           onclick="toggleTheme()"
           aria-label="تبديل وضعية الليل والنهار"
-          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#2c241e] hover:bg-[#3a3028] text-[#f7f2e7] border border-[#c89d54]/50 flex items-center gap-2 transition"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#1a221f] hover:bg-[#232e2a] text-[#f7f2e7] border border-[#c89d54]/50 flex items-center gap-2 transition"
         >
           <span id="theme-icon" class="text-base leading-none">🌙</span>
           <span id="theme-label">ليلي</span>
-          <span class="w-9 h-5 rounded-full bg-[#14100d] border border-[#c89d54]/40 p-0.5 flex items-center transition">
+          <span class="w-9 h-5 rounded-full bg-[#0c100e] border border-[#c89d54]/40 p-0.5 flex items-center transition">
             <span id="theme-knob" class="w-4 h-4 rounded-full bg-[#c89d54] transition-transform duration-200 translate-x-0"></span>
           </span>
         </button>
 
-        <button onclick="toggleCart(true)" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#6b2420] hover:bg-[#7d2a25] text-white flex items-center gap-2 border border-[#c89d54]/40">
+        <button onclick="toggleCart(true)" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#6b2420] hover:bg-[#7d2a25] text-white flex items-center gap-2 border border-[#c89d54]/45">
           <span>السلة</span>
-          <span id="cart-count" class="bg-[#c89d54] text-[#1e1915] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          <span id="cart-count" class="bg-[#c89d54] text-[#111614] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
       </nav>
     </div>
   </header>
 
   <!-- مقدمة المتجر -->
-  <section class="bg-[#241e19] text-[#f7f2e7] border-b border-[#a67c37]/40">
+  <section class="text-[#f7f2e7] border-b border-[#c89d54]/40">
     <div class="max-w-7xl mx-auto px-4 py-9 text-center">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#a67c37]/20 text-[#e3be7d] border border-[#a67c37]/50 mb-3">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#0f3d2e]/85 text-[#e3be7d] border border-[#c89d54]/60 mb-3">
         أصالة الحرف وجودة الأداة • توصيل لجميع الولايات الـ 69
       </span>
-      <h2 class="text-2xl sm:text-4xl font-calligraphy font-bold text-[#f7f2e7] mb-3">
+      <h2 class="text-2xl sm:text-4xl font-calligraphy font-bold text-[#f0d9a8] mb-3">
         حيث يلتقي شغف الحرف العربي بأجود الأقلام والمحابر
       </h2>
       <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#dfd2b8] leading-relaxed">
-        نوفر للخطاطين والهواة أقلام القصب المنتقاة، الأحبار التقليدية، الورق المقهر، وأطقم المشق، مع شروحات ووصايا من واقع التجربة والممارسة، وإرسال مباشر للطلبات عبر واتساب.
+        نوفر للخطاطين والهواة أقلام القصب المنتقاة، الأحبار التقليدية، الورق المقهر، وأطقم المشق، مع شروحات ووصايا من واقع التجربة والممارسة، وإرسال مباشر للطلبات عبر واتساب أو إنستغرام.
       </p>
     </div>
   </section>
@@ -266,7 +411,7 @@
       <!-- شريط البحث والفلترة -->
       <div class="theme-surface border rounded-2xl p-4 mb-7 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between" style="display:none">
         <div class="flex flex-wrap gap-2" id="category-buttons">
-          <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white">الكل</button>
+          <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#0f3d2e] text-white">الكل</button>
           <button onclick="setCategory('ورق وكراسات')" data-cat="ورق وكراسات" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90">ورق وكراسات</button>
         </div>
 
@@ -275,7 +420,7 @@
           id="search-input"
           oninput="renderProducts()"
           placeholder="ابحث عن قلم قصب، حبر، ورق مقهر..."
-          class="w-full md:w-72 px-4 py-2 rounded-xl border theme-soft text-sm focus:outline-none focus:border-[#a67c37]"
+          class="w-full md:w-72 px-4 py-2 rounded-xl border theme-soft text-sm focus:outline-none focus:border-[#c89d54]"
         />
       </div>
 
@@ -342,7 +487,7 @@
       </div>
 
       <!-- وصايا يوسف هاوي -->
-      <div class="bg-[#1e1915] text-[#f7f2e7] rounded-2xl p-6 border border-[#a67c37]">
+      <div class="bg-[#0e1915] text-[#f7f2e7] rounded-2xl p-6 border border-[#c89d54]">
         <h3 class="text-2xl font-calligraphy font-bold text-[#e3be7d] mb-3">وصايا يوسف هاوي الخط العربي</h3>
         <ul class="space-y-2.5 text-sm sm:text-base text-[#efe5d1] list-disc list-inside leading-relaxed">
           <li>لا تقسُ على نفسك في الأسابيع الأولى؛ الحرف يُروّض بالتكرار الواعي لا بالسرعة.</li>
@@ -353,11 +498,14 @@
     </div>
   </main>
 
-  <!-- سلة التسوق وإتمام الطلب عبر واتساب -->
+  <!-- سلة التسوق وإتمام الطلب عبر واتساب أو إنستغرام -->
   <div id="cart-drawer" class="fixed inset-0 bg-black/65 z-40 hidden justify-end">
-    <div class="w-full max-w-md theme-parchment-chip h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#a67c37]">
-      <div class="p-4 bg-[#1e1915] text-[#f7f2e7] flex items-center justify-between">
-        <h3 class="text-lg font-bold">سلة الطلبات</h3>
+    <div class="w-full max-w-md theme-parchment-chip h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#c89d54]">
+      <div class="p-4 bg-[#111614] text-[#f7f2e7] flex items-center justify-between border-b border-[#c89d54]/40">
+        <div class="flex items-center gap-2.5">
+          <img src="1000044859.png" alt="شعار المتجر" class="w-8 h-8 rounded-full object-cover border border-[#c89d54] bg-[#f7f2e7]" />
+          <h3 class="text-lg font-bold">سلة الطلبات</h3>
+        </div>
         <button onclick="toggleCart(false)" class="text-[#e3be7d] hover:text-white text-xl font-bold px-2">✕</button>
       </div>
 
@@ -397,21 +545,44 @@
           <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm gold-btn shadow">
-          تأكيد وإرسال الطلب عبر واتساب
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="submit" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm gold-btn shadow">
+            إرسال عبر واتساب
+          </button>
+          <button type="button" onclick="submitOrderToInstagram()" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm ig-btn shadow">
+            إرسال عبر إنستغرام
+          </button>
+        </div>
+        <p class="text-[11px] theme-muted text-center leading-relaxed">
+          عند اختيار إنستغرام يتم نسخ تفاصيل الطلب تلقائياً لفتح حساب <span class="font-bold">@qalam.mahbara.calligraphy</span> ولصقها مباشرة.
+        </p>
       </form>
     </div>
   </div>
 
   <!-- تذييل الصفحة -->
-  <footer class="bg-[#1e1915] text-[#d6c5a3] text-center py-5 px-4 text-xs border-t border-[#a67c37]/40 mt-10">
-    <p class="font-calligraphy text-base text-[#f7f2e7] mb-1">قلم ومحبرة لأدوات الخط العربي — بإشراف يوسف هاوي الخط العربي</p>
-    <p>الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية) • الطلبات ترسل مباشرة عبر واتساب</p>
+  <footer class="bg-[#111614] text-[#d6c5a3] text-center py-6 px-4 text-xs border-t border-[#c89d54]/45 mt-10">
+    <div class="flex items-center justify-center gap-2.5 mb-2">
+      <img src="1000044859.png" alt="قلم ومحبرة" class="w-8 h-8 rounded-full object-cover border border-[#c89d54] bg-[#f7f2e7]" />
+      <p class="font-calligraphy text-lg text-[#f0d9a8]">قلم ومحبرة لأدوات الخط العربي — بإشراف يوسف هاوي الخط العربي</p>
+    </div>
+    <p>الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية)</p>
+    <div class="mt-2.5 flex items-center justify-center gap-4">
+      <a
+        href="https://www.instagram.com/qalam.mahbara.calligraphy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[#e3be7d] hover:underline font-bold"
+      >
+        إنستغرام: @qalam.mahbara.calligraphy
+      </a>
+    </div>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "213794767153";
+    const INSTAGRAM_URL = "https://www.instagram.com/qalam.mahbara.calligraphy";
+    const PROFILE_IMAGE = "1000044859.png";
     const THEME_STORAGE_KEY = "qalam_mihhbarra_theme";
 
     const WILAYAS_69 = [
@@ -431,56 +602,6 @@
       "64 - قصر الشلالة", "65 - عين وسارة", "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة",
       "69 - الأبيض سيدي الشيخ"
     ];
-
-    function makeProductImage(title, subtitle, accentColor, kind) {
-      let illustration = "";
-      if (kind === "pens") {
-        illustration = `
-          <line x1="55" y1="120" x2="185" y2="42" stroke="#c89d54" stroke-width="11" stroke-linecap="round" />
-          <line x1="172" y1="50" x2="193" y2="37" stroke="#2a1f16" stroke-width="11" stroke-linecap="round" />
-          <line x1="75" y1="134" x2="215" y2="62" stroke="#9d6f2b" stroke-width="9" stroke-linecap="round" />
-          <line x1="204" y1="68" x2="224" y2="57" stroke="#2a1f16" stroke-width="9" stroke-linecap="round" />
-        `;
-      } else if (kind === "ink") {
-        illustration = `
-          <rect x="115" y="42" width="30" height="12" rx="3" fill="#c89d54" />
-          <path d="M98 58 C98 54, 102 54, 106 54 H154 C158 54, 162 54, 162 58 L168 118 C169 125, 164 130, 157 130 H103 C96 130, 91 125, 92 118 Z" fill="${accentColor}" stroke="#c89d54" stroke-width="2.5" />
-          <rect x="101" y="84" width="58" height="36" rx="6" fill="#14100d" fill-opacity="0.35" />
-          <line x1="108" y1="66" x2="105" y2="116" stroke="#fffdf8" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
-        `;
-      } else if (kind === "paper") {
-        illustration = `
-          <rect x="78" y="42" width="104" height="74" rx="6" fill="#fffdf8" stroke="#c89d54" stroke-width="2.5" />
-          <rect x="86" y="34" width="104" height="74" rx="6" fill="#f5ecd8" stroke="#a67c37" stroke-width="2" />
-          <path d="M104 72 C122 58, 146 84, 168 62" stroke="#6b2420" stroke-width="2.5" fill="none" stroke-linecap="round" />
-          <line x1="104" y1="86" x2="158" y2="86" stroke="#c89d54" stroke-width="1.5" stroke-dasharray="4 3" />
-        `;
-      } else {
-        illustration = `
-          <rect x="64" y="38" width="132" height="86" rx="12" fill="#231c16" stroke="#c89d54" stroke-width="2.5" />
-          <circle cx="104" cy="81" r="20" fill="${accentColor}" fill-opacity="0.28" stroke="#c89d54" stroke-width="2" />
-          <line x1="136" y1="102" x2="178" y2="54" stroke="#e3be7d" stroke-width="8" stroke-linecap="round" />
-          <circle cx="104" cy="81" r="7" fill="#c89d54" />
-        `;
-      }
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" class="w-full h-44 object-cover">
-          <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#282019" />
-              <stop offset="100%" stop-color="#17120e" />
-            </linearGradient>
-          </defs>
-          <rect width="260" height="155" fill="url(#bgGrad)" />
-          <circle cx="130" cy="76" r="52" fill="${accentColor}" fill-opacity="0.14" />
-          ${illustration}
-          <rect x="0" y="124" width="260" height="31" fill="#120e0b" fill-opacity="0.72" />
-          <text x="130" y="143" text-anchor="middle" fill="#f3e5c8" font-family="Tajawal, sans-serif" font-size="12" font-weight="700">${subtitle}</text>
-        </svg>
-      `;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
-    }
 
     const PRODUCTS = [
       ...[
@@ -521,6 +642,17 @@
     let selectedCategory = "الكل";
     let slide = 0;
     let cart = [];
+
+    function showToast(msg) {
+      const toast = document.getElementById("lux-toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
 
     function applyTheme(mode) {
       const isDark = mode === "dark";
@@ -588,13 +720,13 @@
       if (tab === "store") {
         storeEl.classList.remove("hidden");
         guideEl.classList.add("hidden");
-        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
-        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
+        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0f3d2e] text-[#fffdf8] border border-[#c89d54]/60";
+        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#1a221f] text-[#f7f2e7] hover:bg-[#232e2a] border border-[#c89d54]/35";
       } else {
         storeEl.classList.add("hidden");
         guideEl.classList.remove("hidden");
-        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#a67c37] text-white";
-        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#2c241e] text-[#f7f2e7] hover:bg-[#3a3028] border border-[#a67c37]/40";
+        navGuide.className = "px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0f3d2e] text-[#fffdf8] border border-[#c89d54]/60";
+        navStore.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-[#1a221f] text-[#f7f2e7] hover:bg-[#232e2a] border border-[#c89d54]/35";
       }
     }
 
@@ -602,7 +734,7 @@
       selectedCategory = cat;
       document.querySelectorAll(".cat-btn").forEach((btn) => {
         if (btn.dataset.cat === cat) {
-          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#1e1915] text-white";
+          btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#0f3d2e] text-white";
         } else {
           btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-medium theme-parchment-chip border hover:opacity-90";
         }
@@ -641,7 +773,6 @@
           </div>
         </article>`;
 
-      // التقليب بالسحب بالإصبع
       const img = document.getElementById("slide-img");
       let startX = 0;
       img.ontouchstart = (e) => { startX = e.touches[0].clientX; };
@@ -667,7 +798,7 @@
         cart.push({ ...product, qty: 1 });
       }
       updateCartUI();
-      toggleCart(true);
+      showToast("أُضيف المنتج إلى سلتك");
     }
 
     function changeQty(productId, delta) {
@@ -727,13 +858,7 @@
       }
     }
 
-    function submitOrderToWhatsApp(e) {
-      e.preventDefault();
-      if (cart.length === 0) {
-        alert("يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.");
-        return;
-      }
-
+    function buildOrderDetails() {
       const name = document.getElementById("customer-name").value.trim();
       const phone = document.getElementById("customer-phone").value.trim();
       const wilaya = document.getElementById("customer-wilaya").value.trim();
@@ -745,19 +870,47 @@
       );
       const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
+      return {
+        name,
+        phone,
+        wilaya,
+        address,
+        notes,
+        lines,
+        totalPrice
+      };
+    }
+
+    function validateOrderFields(details) {
+      if (cart.length === 0) {
+        showToast("يرجى إضافة منتج واحد على الأقل إلى السلة أولاً");
+        return false;
+      }
+      if (!details.name || !details.phone || !details.wilaya || !details.address) {
+        showToast("يرجى تعبئة الاسم والهاتف والولاية والعنوان أولاً");
+        return false;
+      }
+      return true;
+    }
+
+    function submitOrderToWhatsApp(e) {
+      e.preventDefault();
+      const d = buildOrderDetails();
+      if (!validateOrderFields(d)) return;
+
       const message = [
         "*طلب جديد — قلم ومحبرة لأدوات الخط العربي*",
         "----------------------------------------",
-        `*الزبون:* ${name}`,
-        `*الهاتف:* ${phone}`,
-        `*الولاية:* ${wilaya}`,
-        `*العنوان / المكتب:* ${address}`,
-        notes ? `*ملاحظات:* ${notes}` : null,
+        `*الزبون:* ${d.name}`,
+        `*الهاتف:* ${d.phone}`,
+        `*الولاية:* ${d.wilaya}`,
+        `*العنوان / المكتب:* ${d.address}`,
+        d.notes ? `*ملاحظات:* ${d.notes}` : null,
         "----------------------------------------",
         "*المنتجات المطلوبة:*",
-        ...lines,
+        ...d.lines,
         "----------------------------------------",
-        `*المجموع (دون احتساب التوصيل):* ${formatDZD(totalPrice)}`
+        `*المجموع (دون احتساب التوصيل):* ${formatDZD(d.totalPrice)}`
       ]
         .filter(Boolean)
         .join("\n");
@@ -766,198 +919,199 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
+    async function submitOrderToInstagram() {
+      const d = buildOrderDetails();
+      if (!validateOrderFields(d)) return;
+
+      const plainMessage = [
+        "طلب جديد — قلم ومحبرة لأدوات الخط العربي",
+        "----------------------------------------",
+        `الزبون: ${d.name}`,
+        `الهاتف: ${d.phone}`,
+        `الولاية: ${d.wilaya}`,
+        `العنوان / المكتب: ${d.address}`,
+        d.notes ? `ملاحظات: ${d.notes}` : null,
+        "----------------------------------------",
+        "المنتجات المطلوبة:",
+        ...d.lines,
+        "----------------------------------------",
+        `المجموع (دون احتساب التوصيل): ${formatDZD(d.totalPrice)}`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(plainMessage);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = plainMessage;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("تم نسخ تفاصيل الطلب! الصقها في رسالة إنستغرام الآن");
+      } catch (err) {
+        showToast("سيتم فتح إنستغرام — انسخ تفاصيل الطلب وأرسلها عبر الرسائل");
+      }
+
+      setTimeout(() => {
+        window.open(INSTAGRAM_URL, "_blank", "noopener,noreferrer");
+      }, 450);
+    }
+
     initTheme();
     populateWilayas();
     renderProducts();
     updateCartUI();
   </script>
-  <!-- ===== الإضافة الفاخرة: الصق هذا الملف كاملاً قبل </body> مباشرة ===== -->
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
-<style>
-  h1.font-calligraphy, h2.font-calligraphy, h3.font-calligraphy { font-family: 'Aref Ruqaa', 'Amiri', serif !important; }
 
-  /* الواجهة: حبر عميق وإطار مذهّب */
-  header + section {
-    position: relative;
-    background: radial-gradient(ellipse at 50% 0%, #4a2a1d 0%, #1b1410 55%, #0f0b09 100%) !important;
-  }
-  header + section > div { position: relative; padding-top: 5rem; padding-bottom: 5rem; }
-  header + section::before {
-    content: ""; position: absolute; inset: 14px; pointer-events: none;
-    border: 1px solid rgba(227,190,125,.55);
-    outline: 1px solid rgba(227,190,125,.22); outline-offset: 5px;
-  }
-  header + section h2 { font-size: clamp(2rem, 5.5vw, 3.8rem) !important; line-height: 1.6 !important; color: #f0d9a8 !important; }
-  .lux-cta { margin-top: 1.75rem; padding: .8rem 2.5rem; border-radius: 999px; font-weight: 800; }
+  <dialog id="lux-dialog" aria-labelledby="lux-name">
+    <img id="lux-img" alt="" />
+    <div class="body">
+      <h3 id="lux-name"></h3>
+      <p id="lux-desc" class="theme-muted"></p>
+      <p id="lux-price" style="font-weight:800"></p>
+      <button type="button" id="lux-add" class="gold-btn">أضف للسلة</button>
+      <button type="button" onclick="this.closest('dialog').close()">إغلاق</button>
+    </div>
+  </dialog>
+  <div id="lux-toast" role="status"></div>
+  <a id="lux-wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
 
-  /* بطاقات المنتجات: إطار مزدوج */
-  #products-grid article {
-    position: relative; border-radius: 6px; padding: 8px;
-    border: 1px solid var(--gold);
-    transition: box-shadow .25s ease;
-  }
-  #products-grid article::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--border-gold); pointer-events: none; }
-  #products-grid article:hover { box-shadow: 0 16px 36px rgba(80,52,18,.28); }
-  #products-grid article img { cursor: pointer; }
-  #products-grid article button { position: relative; z-index: 1; border-radius: 999px; }
+  <script>
+    (() => {
+      const CART_KEY = "qalam_cart";
+      const $ = (id) => document.getElementById(id);
 
-  button:focus-visible, img:focus-visible { outline: 2px solid #e3be7d; outline-offset: 2px; }
+      $("lux-wa").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، لدي استفسار عن أدوات الخط العربي.")}`;
 
-  #lux-toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: #1e1915; color: #f3e5c8; border: 1px solid #c89d54; border-radius: 999px;
-    padding: .7rem 1.4rem; font-weight: 700; font-size: .9rem; z-index: 60;
-    opacity: 0; pointer-events: none; transition: opacity .25s ease; white-space: nowrap;
-  }
-  #lux-toast.show { opacity: 1; }
+      // زر في الواجهة ينقل الزبون إلى المنتجات
+      const cta = document.createElement("button");
+      cta.type = "button";
+      cta.className = "lux-cta gold-btn";
+      cta.textContent = "تسوّق الأدوات";
+      cta.onclick = () => {
+        switchTab("store");
+        $("tab-store").scrollIntoView({ behavior: "smooth" });
+      };
+      document.querySelector("header + section > div").appendChild(cta);
 
-  #lux-wa {
-    position: fixed; bottom: 84px; left: 18px; z-index: 35;
-    background: #1e5c43; color: #fff; border: 1px solid #c89d54; border-radius: 999px;
-    padding: .75rem 1.2rem; font-weight: 800; font-size: .9rem; box-shadow: 0 8px 22px rgba(0,0,0,.35);
-  }
+      // حفظ السلة حتى لا تضيع عند تحديث الصفحة
+      try {
+        JSON.parse(localStorage.getItem(CART_KEY) || "[]").forEach(({ id, qty }) => {
+          const product = PRODUCTS.find((p) => p.id === id);
+          if (product && qty > 0 && !cart.some((c) => c.id === id)) {
+            cart.push({ ...product, qty });
+          }
+        });
+      } catch (e) {}
 
-  #lux-dialog {
-    width: min(92vw, 440px); padding: 0; border-radius: 8px;
-    background: var(--surface); color: var(--ink); border: 2px solid var(--gold);
-  }
-  #lux-dialog::backdrop { background: rgba(10,7,5,.75); }
-  #lux-dialog img { width: 100%; }
-  #lux-dialog .body { padding: 1.25rem; line-height: 1.9; }
-  #lux-dialog h3 { font-size: 1.35rem; font-weight: 700; }
-  #lux-dialog button { width: 100%; padding: .7rem; margin-top: .6rem; border-radius: 999px; font-weight: 700; }
-</style>
+      const baseUpdate = updateCartUI;
+      window.updateCartUI = () => {
+        baseUpdate();
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, qty }) => ({ id, qty }))));
+        } catch (e) {}
+      };
+      updateCartUI();
 
-<dialog id="lux-dialog" aria-labelledby="lux-name">
-  <img id="lux-img" alt="" />
-  <div class="body">
-    <h3 id="lux-name"></h3>
-    <p id="lux-desc" class="theme-muted"></p>
-    <p id="lux-price" style="font-weight:800"></p>
-    <button type="button" id="lux-add" class="gold-btn">أضف للسلة</button>
-    <button type="button" onclick="this.closest('dialog').close()">إغلاق</button>
-  </div>
-</dialog>
-<div id="lux-toast" role="status"></div>
-<a id="lux-wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
+      // نافذة تفاصيل المنتج عند الضغط على صورته
+      function openDetails(p) {
+        $("lux-img").src = p.image;
+        $("lux-img").alt = p.name;
+        $("lux-name").textContent = p.name;
+        $("lux-desc").textContent = p.description;
+        $("lux-price").textContent = formatDZD(p.price);
+        $("lux-add").onclick = () => {
+          $("lux-dialog").close();
+          addToCart(p.id);
+        };
+        $("lux-dialog").showModal();
+      }
 
-<script>
-(() => {
-  const CART_KEY = "qalam_cart";
-  const $ = (id) => document.getElementById(id);
+      const baseRender = renderProducts;
+      window.renderProducts = () => {
+        baseRender();
+        document.querySelectorAll("#products-grid article img").forEach((img) => {
+          const p = PRODUCTS.find((x) => x.name === img.alt);
+          if (!p) return;
+          img.tabIndex = 0;
+          img.setAttribute("role", "button");
+          img.onclick = () => openDetails(p);
+          img.onkeydown = (e) => {
+            if (e.key === "Enter") openDetails(p);
+          };
+        });
+      };
 
-  $("lux-wa").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، لدي استفسار عن أدوات الخط العربي.")}`;
+      // شاشة الترحيب تظهر مرة واحدة في كل زيارة
+      try {
+        if (sessionStorage.getItem("qalam_seen")) {
+          $("splash-screen").classList.add("hidden", "opacity-0", "pointer-events-none");
+        }
+        sessionStorage.setItem("qalam_seen", "1");
+      } catch (e) {}
 
-  // زر في الواجهة ينقل الزبون إلى المنتجات
-  const cta = document.createElement("button");
-  cta.type = "button";
-  cta.className = "lux-cta gold-btn";
-  cta.textContent = "تسوّق الأدوات";
-  cta.onclick = () => { switchTab("store"); $("tab-store").scrollIntoView({ behavior: "smooth" }); };
-  document.querySelector("header + section > div").appendChild(cta);
+      // شريط القصاصات المزخرفة
+      let bm = 0;
+      const bmList = () => PRODUCTS.filter((x) => x.category === "قصاصات مزخرفة");
+      window.goBookmark = (i) => {
+        bm = i;
+        renderBookmarks();
+      };
 
-  // إشعار أنيق بدل فتح السلة عند كل إضافة
-  let timer;
-  window.addToCart = (id) => {
-    const product = PRODUCTS.find((p) => p.id === id);
-    if (!product) return;
-    const existing = cart.find((i) => i.id === id);
-    if (existing) existing.qty += 1;
-    else cart.push({ ...product, qty: 1 });
-    updateCartUI();
-    $("lux-toast").textContent = "أُضيف المنتج إلى سلتك";
-    $("lux-toast").classList.add("show");
-    clearTimeout(timer);
-    timer = setTimeout(() => $("lux-toast").classList.remove("show"), 1800);
-  };
+      function renderBookmarks() {
+        const list = bmList();
+        const total = list.length;
+        bm = (bm + total) % total;
+        const p = list[bm];
+        $("bookmarks-grid").innerHTML = `
+          <article class="theme-surface border overflow-hidden col-span-full w-full max-w-sm mx-auto">
+            <img id="bm-img" src="${p.image}" alt="${p.name}" loading="lazy" class="w-full object-cover" style="aspect-ratio:4/5;object-position:top" />
+            <div class="p-5 text-center">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <button type="button" onclick="goBookmark(${bm - 1})" aria-label="القصاصة السابقة" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">›</button>
+                <span class="text-sm theme-muted">القصاصة ${bm + 1} من ${total}</span>
+                <button type="button" onclick="goBookmark(${bm + 1})" aria-label="القصاصة التالية" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">‹</button>
+              </div>
+              <h3 class="text-lg font-bold mb-1">${p.name}</h3>
+              <p class="text-xl font-extrabold mb-4">${formatDZD(p.price)}</p>
+              <div class="flex flex-wrap justify-center gap-2 mb-4">
+                ${list.map((x, i) => `
+                  <button type="button" onclick="goBookmark(${i})" aria-label="${x.name}" class="border-2 rounded overflow-hidden" style="width:36px;height:56px;border-color:${i === bm ? "var(--gold)" : "transparent"}">
+                    <span style="display:block;width:100%;height:100%;background:url('${x.image}') 35% 18% / 330%"></span>
+                  </button>`).join("")}
+              </div>
+              <button type="button" onclick="addToCart(${p.id})" class="w-full py-3 text-sm font-bold gold-btn">+ أضف هذه القصاصة للسلة</button>
+            </div>
+          </article>`;
 
-  // حفظ السلة حتى لا تضيع عند تحديث الصفحة
-  try {
-    JSON.parse(localStorage.getItem(CART_KEY) || "[]").forEach(({ id, qty }) => {
-      const product = PRODUCTS.find((p) => p.id === id);
-      if (product && qty > 0) cart.push({ ...product, qty });
-    });
-  } catch (e) {}
-  const baseUpdate = updateCartUI;
-  window.updateCartUI = () => {
-    baseUpdate();
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, qty }) => ({ id, qty })))); } catch (e) {}
-  };
+        const img = $("bm-img");
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.onclick = () => openDetails(p);
+        img.onkeydown = (e) => {
+          if (e.key === "Enter") openDetails(p);
+        };
+        let startX = 0;
+        img.ontouchstart = (e) => {
+          startX = e.touches[0].clientX;
+        };
+        img.ontouchend = (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) goBookmark(bm + (dx > 0 ? 1 : -1));
+        };
+      }
 
-  // نافذة تفاصيل المنتج عند الضغط على صورته
-  function openDetails(p) {
-    $("lux-img").src = p.image;
-    $("lux-img").alt = p.name;
-    $("lux-name").textContent = p.name;
-    $("lux-desc").textContent = p.description;
-    $("lux-price").textContent = formatDZD(p.price);
-    $("lux-add").onclick = () => { $("lux-dialog").close(); addToCart(p.id); };
-    $("lux-dialog").showModal();
-  }
-  const baseRender = renderProducts;
-  window.renderProducts = () => {
-    baseRender();
-    document.querySelectorAll("#products-grid article img").forEach((img) => {
-      const p = PRODUCTS.find((x) => x.name === img.alt);
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.onclick = () => openDetails(p);
-      img.onkeydown = (e) => { if (e.key === "Enter") openDetails(p); };
-    });
-  };
-
-  // شاشة الترحيب تظهر مرة واحدة في كل زيارة
-  try {
-    if (sessionStorage.getItem("qalam_seen")) $("splash-screen").classList.add("hidden", "opacity-0", "pointer-events-none");
-    sessionStorage.setItem("qalam_seen", "1");
-  } catch (e) {}
-
-  // شريط القصاصات المزخرفة
-  let bm = 0;
-  const bmList = () => PRODUCTS.filter((x) => x.category === "قصاصات مزخرفة");
-  window.goBookmark = (i) => { bm = i; renderBookmarks(); };
-  function renderBookmarks() {
-    const list = bmList();
-    const total = list.length;
-    bm = (bm + total) % total;
-    const p = list[bm];
-    $("bookmarks-grid").innerHTML = `
-      <article class="theme-surface border overflow-hidden col-span-full w-full max-w-sm mx-auto">
-        <img id="bm-img" src="${p.image}" alt="${p.name}" loading="lazy" class="w-full object-cover" style="aspect-ratio:4/5;object-position:top" />
-        <div class="p-5 text-center">
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <button type="button" onclick="goBookmark(${bm - 1})" aria-label="القصاصة السابقة" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">›</button>
-            <span class="text-sm theme-muted">القصاصة ${bm + 1} من ${total}</span>
-            <button type="button" onclick="goBookmark(${bm + 1})" aria-label="القصاصة التالية" class="w-11 h-11 rounded-full border theme-parchment-chip text-2xl">‹</button>
-          </div>
-          <h3 class="text-lg font-bold mb-1">${p.name}</h3>
-          <p class="text-xl font-extrabold mb-4">${formatDZD(p.price)}</p>
-          <div class="flex flex-wrap justify-center gap-2 mb-4">
-            ${list.map((x, i) => `
-              <button type="button" onclick="goBookmark(${i})" aria-label="${x.name}" class="border-2 rounded overflow-hidden" style="width:36px;height:56px;border-color:${i === bm ? "var(--gold)" : "transparent"}">
-                <span style="display:block;width:100%;height:100%;background:url('${x.image}') 35% 18% / 330%"></span>
-              </button>`).join("")}
-          </div>
-          <button type="button" onclick="addToCart(${p.id})" class="w-full py-3 text-sm font-bold gold-btn">+ أضف هذه القصاصة للسلة</button>
-        </div>
-      </article>`;
-    const img = $("bm-img");
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    img.onclick = () => openDetails(p);
-    img.onkeydown = (e) => { if (e.key === "Enter") openDetails(p); };
-    let startX = 0;
-    img.ontouchstart = (e) => { startX = e.touches[0].clientX; };
-    img.ontouchend = (e) => {
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) goBookmark(bm + (dx > 0 ? 1 : -1));
-    };
-  }
-
-  renderProducts();
-  renderBookmarks();
-  updateCartUI();
-})();
-</script>
+      renderProducts();
+      renderBookmarks();
+      updateCartUI();
+    })();
+  </script>
 </body>
 </html>
