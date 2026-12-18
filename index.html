@@ -223,7 +223,7 @@
       padding: 0.7rem 1.4rem;
       font-weight: 700;
       font-size: 0.9rem;
-      z-index: 80;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -291,6 +291,35 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-tap-highlight-color: rgba(200, 157, 84, 0.35);
+      cursor: pointer;
+    }
+
+    /* أزرار الحسابات الاحترافية في التذييل */
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #17201c;
+      color: #efe5d1;
+      border: 1px solid rgba(200, 157, 84, 0.3);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-chip:hover {
+      background: #0f3d2e;
+      border-color: #c89d54;
+      color: #fffdf8;
+      transform: translateY(-1px);
+    }
+
+    .social-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -505,149 +534,124 @@
     </div>
   </main>
 
-  <!-- سلة التسوق وإتمام الطلب عبر واتساب أو إنستغرام -->
-  <div id="cart-drawer" class="fixed inset-0 bg-black/65 z-[60] hidden justify-end">
-    <div class="w-full max-w-md theme-parchment-chip h-full flex flex-col justify-between shadow-2xl border-r-2 border-[#c89d54] relative z-10">
-      <div class="p-4 bg-[#111614] text-[#f7f2e7] flex items-center justify-between border-b border-[#c89d54]/40">
+  <!-- سلة التسوق (مُحسّنة بالكامل للهاتف مع تمرير سلس وأزرار حذف وتعديل واضحة) -->
+  <div id="cart-drawer" class="fixed inset-0 bg-black/70 z-[70] hidden justify-end" onclick="if(event.target === this) toggleCart(false)">
+    <div class="w-full max-w-md theme-parchment-chip h-[100dvh] max-h-[100dvh] flex flex-col shadow-2xl border-r-2 border-[#c89d54] relative overflow-hidden">
+      <!-- رأس السلة الثابت -->
+      <div class="p-4 bg-[#111614] text-[#f7f2e7] flex items-center justify-between border-b border-[#c89d54]/40 shrink-0">
         <div class="flex items-center gap-2.5">
           <img src="1000044859.png" alt="شعار المتجر" class="w-8 h-8 rounded-full object-cover border border-[#c89d54] bg-[#f7f2e7]" />
           <h3 class="text-lg font-bold">سلة الطلبات</h3>
         </div>
-        <button type="button" onclick="toggleCart(false)" class="qty-btn text-[#e3be7d] hover:text-white text-xl font-bold px-2.5 py-1">✕</button>
+        <button type="button" onclick="toggleCart(false)" aria-label="إغلاق السلة" class="qty-btn text-[#e3be7d] hover:text-white text-xl font-bold px-3 py-1 rounded-lg bg-white/5">✕</button>
       </div>
 
-      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <!-- جسم السلة القابل للتمرير بالكامل على الهاتف -->
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
+        <!-- قائمة المنتجات -->
+        <div id="cart-items" class="p-4 space-y-3 shrink-0"></div>
 
-      <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 theme-surface border-t space-y-3">
-        <div class="flex items-center justify-between text-base font-extrabold pb-1 border-b heritage-border">
-          <span>مجموع المنتجات:</span>
-          <span id="cart-total">0 د.ج</span>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
-          <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
-            <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
+        <!-- نموذج إتمام الطلب -->
+        <form id="whatsapp-order-form" onsubmit="submitOrderToWhatsApp(event)" class="p-4 theme-surface border-t space-y-3 mt-auto shrink-0">
+          <div class="flex items-center justify-between text-base font-extrabold pb-1.5 border-b heritage-border">
+            <span>مجموع المنتجات:</span>
+            <span id="cart-total">0 د.ج</span>
           </div>
+
           <div>
-            <label class="block text-xs font-bold mb-1">الولاية (69 ولاية) *</label>
-            <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border theme-soft text-sm">
-              <option value="">اختر الولاية...</option>
-            </select>
+            <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
+            <input type="text" id="customer-name" required placeholder="اكتب اسمك الكامل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
           </div>
-        </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">البلدية / العنوان أو مكتب التوصيل *</label>
-          <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
+              <input type="tel" id="customer-phone" required placeholder="05 / 06 / 07..." class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الولاية (69 ولاية) *</label>
+              <select id="customer-wilaya" required class="w-full px-3 py-2 rounded-lg border theme-soft text-sm">
+                <option value="">اختر الولاية...</option>
+              </select>
+            </div>
+          </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">ملاحظات إضافية (اختياري)</label>
-          <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
-        </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">البلدية / العنوان أو مكتب التوصيل *</label>
+            <input type="text" id="customer-address" required placeholder="مثال: وسط المدينة أو مكتب التوصيل" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
+          </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <button type="submit" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm gold-btn shadow">
-            إرسال عبر واتساب
-          </button>
-          <button type="button" onclick="submitOrderToInstagram()" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm ig-btn shadow">
-            إرسال عبر إنستغرام
-          </button>
-        </div>
-        <p class="text-[11px] theme-muted text-center leading-relaxed">
-          عند اختيار إنستغرام يتم نسخ تفاصيل الطلب تلقائياً لفتح حساب <span class="font-bold">@qalam.mahbara.calligraphy</span> ولصقها مباشرة.
-        </p>
-      </form>
+          <div>
+            <label class="block text-xs font-bold mb-1">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="customer-notes" placeholder="مقاس القلم، لون الحبر، أو أي ملاحظة" class="w-full px-3 py-2 rounded-lg border theme-soft text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button type="submit" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm gold-btn shadow">
+              إرسال عبر واتساب
+            </button>
+            <button type="button" onclick="submitOrderToInstagram()" class="w-full py-3 px-3 rounded-xl font-bold text-xs sm:text-sm ig-btn shadow">
+              إرسال عبر إنستغرام
+            </button>
+          </div>
+          <p class="text-[11px] theme-muted text-center leading-relaxed pb-2">
+            عند اختيار إنستغرام يتم نسخ تفاصيل الطلب تلقائياً لفتح حساب <span class="font-bold">@qalam.mahbara.calligraphy</span> ولصقها مباشرة.
+          </p>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- تذييل الصفحة وحسابات المتجر والخطاط -->
-  <footer class="bg-[#111614] text-[#d6c5a3] py-8 px-4 text-xs border-t border-[#c89d54]/45 mt-10">
-    <div class="max-w-6xl mx-auto space-y-6">
-      <div class="text-center">
-        <div class="flex items-center justify-center gap-2.5 mb-2">
-          <img src="1000044859.png" alt="قلم ومحبرة" class="w-9 h-9 rounded-full object-cover border border-[#c89d54] bg-[#f7f2e7]" />
-          <p class="font-calligraphy text-xl text-[#f0d9a8]">قلم ومحبرة لأدوات الخط العربي — بإشراف يوسف هاوي الخط العربي</p>
+  <!-- تذييل الصفحة الاحترافي والمنظم -->
+  <footer class="bg-[#111614] text-[#d6c5a3] py-6 px-4 text-[11px] border-t border-[#c89d54]/45 mt-10">
+    <div class="max-w-5xl mx-auto space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#c89d54]/20 pb-4">
+        <!-- حسابات متجر قلم ومحبرة -->
+        <div class="flex flex-col items-center sm:items-start gap-2">
+          <span class="text-[10px] font-bold tracking-wide text-[#e3be7d]/90 uppercase">متجر قلم ومحبرة</span>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <a href="https://www.facebook.com/share/1CvvNtiTMG/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="فيسبوك متجر قلم ومحبرة">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+              <span>فيسبوك</span>
+            </a>
+            <a href="https://www.instagram.com/qalam.mahbara.calligraphy?bqrl=a2RzemIwc3Y4Mmdh" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="إنستغرام متجر قلم ومحبرة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>إنستغرام</span>
+            </a>
+          </div>
         </div>
-        <p>الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية)</p>
+
+        <!-- حسابات الخطاط يوسف هاوي الخط العربي (بدون واتساب) -->
+        <div class="flex flex-col items-center sm:items-end gap-2">
+          <span class="text-[10px] font-bold tracking-wide text-[#e3be7d]/90 uppercase">يوسف هاوي الخط العربي</span>
+          <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+            <a href="https://www.facebook.com/share/1GVctNei3i/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="فيسبوك يوسف">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+              <span>فيسبوك</span>
+            </a>
+            <a href="https://www.instagram.com/youcef__arts_19?dmpr=Ymg4Y3NzanNuN3gx" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="إنستغرام يوسف">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>إنستغرام</span>
+            </a>
+            <a href="https://pin.it/6VFWzEP9U" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="بنترست يوسف">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.02 2C6.5 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5 1.18-5s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.15-1.88 3.15-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.19-.15.23-.34.14-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.54 2 12.02 2z"/></svg>
+              <span>بنترست</span>
+            </a>
+            <a href="https://t.me/youcefarts19" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="تلغرام يوسف">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span>تلغرام</span>
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-right">
-        <!-- حسابات متجر قلم ومحبرة -->
-        <div class="p-4 rounded-2xl bg-[#161e1b] border border-[#c89d54]/35 space-y-2.5">
-          <h3 class="text-sm font-extrabold text-[#e3be7d]">حسابات متجر قلم ومحبرة</h3>
-          <div class="flex flex-wrap gap-2">
-            <a
-              href="https://www.facebook.com/share/1CvvNtiTMG/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#0f3d2e] hover:bg-[#175c45] text-[#fffdf8] font-bold border border-[#c89d54]/40 transition"
-            >
-              فيسبوك المتجر
-            </a>
-            <a
-              href="https://www.instagram.com/qalam.mahbara.calligraphy?bqrl=a2RzemIwc3Y4Mmdh"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#1d2623] hover:bg-[#27332f] text-[#f0d9a8] font-bold border border-[#c89d54]/40 transition"
-            >
-              إنستغرام المتجر
-            </a>
-          </div>
+      <!-- السطر السفلي -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#b9a787]">
+        <div class="flex items-center gap-2">
+          <img src="1000044859.png" alt="قلم ومحبرة" class="w-6 h-6 rounded-full object-cover border border-[#c89d54] bg-[#f7f2e7]" />
+          <span class="font-calligraphy text-base text-[#f0d9a8]">قلم ومحبرة لأدوات الخط العربي</span>
         </div>
-
-        <!-- حسابات الخطاط يوسف هاوي الخط العربي والتواصل -->
-        <div class="p-4 rounded-2xl bg-[#161e1b] border border-[#c89d54]/35 space-y-2.5">
-          <h3 class="text-sm font-extrabold text-[#e3be7d]">حسابات يوسف هاوي الخط العربي والتواصل</h3>
-          <div class="flex flex-wrap gap-2">
-            <a
-              href="https://www.facebook.com/share/1GVctNei3i/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#1d2623] hover:bg-[#27332f] text-[#f7f2e7] font-bold border border-[#c89d54]/35 transition"
-            >
-              فيسبوك يوسف
-            </a>
-            <a
-              href="https://www.instagram.com/youcef__arts_19?dmpr=Ymg4Y3NzanNuN3gx"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#1d2623] hover:bg-[#27332f] text-[#f7f2e7] font-bold border border-[#c89d54]/35 transition"
-            >
-              إنستغرام (@youcef__arts_19)
-            </a>
-            <a
-              href="https://pin.it/6VFWzEP9U"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#1d2623] hover:bg-[#27332f] text-[#f7f2e7] font-bold border border-[#c89d54]/35 transition"
-            >
-              بنترست
-            </a>
-            <a
-              href="https://t.me/youcefarts19"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#1d2623] hover:bg-[#27332f] text-[#f7f2e7] font-bold border border-[#c89d54]/35 transition"
-            >
-              تلغرام (@youcefarts19)
-            </a>
-            <a
-              href="https://wa.me/213794767153"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-lg bg-[#0f3d2e] hover:bg-[#175c45] text-[#fffdf8] font-bold border border-[#c89d54]/50 transition"
-            >
-              واتساب / هاتف: 0794767153
-            </a>
-          </div>
-        </div>
+        <p class="text-center">الأسعار بالدينار الجزائري (د.ج) • التوصيل متاح لمختلف ولايات الوطن (69 ولاية)</p>
       </div>
     </div>
   </footer>
@@ -724,7 +728,7 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2600);
+      }, 2400);
     }
 
     function applyTheme(mode) {
@@ -886,6 +890,12 @@
       updateCartUI();
     }
 
+    function removeFromCart(productId) {
+      cart = cart.filter((item) => item.id !== productId);
+      updateCartUI();
+      showToast("تم حذف المنتج من السلة");
+    }
+
     function updateCartUI() {
       const countEl = document.getElementById("cart-count");
       const itemsEl = document.getElementById("cart-items");
@@ -898,23 +908,24 @@
       totalEl.textContent = formatDZD(totalPrice);
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="text-center py-12 text-sm theme-muted">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
+        itemsEl.innerHTML = `<div class="text-center py-8 text-sm theme-muted">السلة فارغة حالياً. أضف منتجات من المتجر لبدء الطلب.</div>`;
         return;
       }
 
       itemsEl.innerHTML = cart
         .map(
           (item) => `
-          <div class="theme-surface rounded-xl border p-3 flex items-center justify-between gap-2">
+          <div class="theme-surface rounded-xl border p-3 flex items-center justify-between gap-2.5">
             <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border heritage-border shrink-0" />
             <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold truncate">${item.name}</p>
+              <p class="text-xs sm:text-sm font-bold leading-snug line-clamp-2">${item.name}</p>
               <p class="text-xs text-[#c89d54] font-bold mt-0.5">${formatDZD(item.price * item.qty)}</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-cart-id="${item.id}" data-delta="-1" aria-label="إنقاص أو حذف ${item.name}" class="qty-btn w-9 h-9 rounded-lg theme-parchment-chip border font-extrabold text-base flex items-center justify-center">-</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="changeQty(${item.id}, -1)" aria-label="إنقاص الكمية" class="qty-btn w-8 h-8 rounded-lg theme-parchment-chip border font-extrabold text-base flex items-center justify-center">-</button>
               <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
-              <button type="button" data-cart-id="${item.id}" data-delta="1" aria-label="زيادة كمية ${item.name}" class="qty-btn w-9 h-9 rounded-lg theme-parchment-chip border font-extrabold text-base flex items-center justify-center">+</button>
+              <button type="button" onclick="changeQty(${item.id}, 1)" aria-label="زيادة الكمية" class="qty-btn w-8 h-8 rounded-lg theme-parchment-chip border font-extrabold text-base flex items-center justify-center">+</button>
+              <button type="button" onclick="removeFromCart(${item.id})" aria-label="حذف المنتج" class="qty-btn w-8 h-8 rounded-lg bg-[#6b2420]/15 text-[#b93832] border border-[#b93832]/30 font-bold text-sm flex items-center justify-center mr-1">🗑</button>
             </div>
           </div>
         `
@@ -922,25 +933,16 @@
         .join("");
     }
 
-    // تفويض أحداث اللمس والنقر لضمان استجابة أزرار السلة على الهاتف
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".qty-btn[data-cart-id]");
-      if (!btn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const id = Number(btn.getAttribute("data-cart-id"));
-      const delta = Number(btn.getAttribute("data-delta"));
-      changeQty(id, delta);
-    });
-
     function toggleCart(open) {
       const drawer = document.getElementById("cart-drawer");
       if (open) {
         drawer.classList.remove("hidden");
         drawer.classList.add("flex");
+        document.body.style.overflow = "hidden";
       } else {
         drawer.classList.add("hidden");
         drawer.classList.remove("flex");
+        document.body.style.overflow = "";
       }
     }
 
